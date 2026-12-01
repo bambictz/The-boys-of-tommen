@@ -1267,8 +1267,8 @@ const CHARS=[
   big:"Saves Joey from an overdose. Then she finds out she’s pregnant.",bigS:4,
   later:"Gives birth to Anthony Joseph “AJ” Lynch and gives Joey one last chance. By Taming 7 she’s the straight-talking older voice the Tommen girls go to for advice.",laterS:5},
  {id:"gibsie",name:"Gerard “Gibsie” Gibson",nick:"Gibs · 7",say:"jeh-RARD “GIB-zee” GIB-sun",from:"Ballylaggin, Co. Cork",arc:"gc",role:"main",first:1,in:[1,2,4,5,6],
-  feat:"Big, golden and goofy, Tommen’s class clown. Wears 7 as a flanker. Has ADHD and night terrors, and is afraid of water and blood.",
-  about:"Johnny’s best friend and the life of every room. He sleeps in Claire’s bed to keep the nightmares away and hides everything real behind a joke. He’s a gifted baker.",
+  feat:"Big, golden and goofy, Tommen’s class clown. Wears 7 as a flanker. Has ADHD.",
+  about:"Johnny’s best friend and the life of every room, who hides everything real behind a joke. He’s a gifted baker.",
   job:"Tommen rugby flanker; hopes to take over his family’s bakery",love:"Claire Biggs",loveS:5,age:"17",
   big:"Survived the 1995 boating accident that killed his father and baby sister. His stepbrother Mark abused him for years, which is the secret at the heart of Taming 7.",bigS:5,
   later:"After the truth comes out he breaks down and stays with the Kavanaghs in Dublin. He comes home on New Year’s Eve, starts therapy, and begins rebuilding things with Claire.",laterS:5},
@@ -1280,7 +1280,7 @@ const CHARS=[
   later:"Gibsie feels betrayed and cuts contact, but they reconcile in their childhood treehouse and rebuild things on honesty.",laterS:5},
  {id:"hugh",name:"Hugh “Hughie” Biggs",nick:"Hughie · 10",say:"HYOO “HYOO-ee” BIGZ",from:"Ballylaggin, Co. Cork",arc:"hl",role:"main",first:1,in:[1,2,5,6],
   feat:"Steady, sensible and kind. Wears 10. The calm older brother of the group.",
-  about:"Claire’s big brother and Gibsie’s friend since childhood. As a boy he became the only person who could calm Lizzie Young.",
+  about:"Claire’s big brother and Gibsie’s friend since childhood.",
   job:"Tommen rugby player and student",love:"Lizzie Young (first love); later Katie",loveS:6,age:"About 18",
   big:"Was Lizzie’s boyfriend for years at Tommen, and the one who stayed through every hospital stay until a Halloween party broke them apart.",bigS:6,
   later:"Moves on with Katie, but he and Lizzie both admit they still love each other. Their story continues in the next Hughie and Lizzie book.",laterS:6},
@@ -1345,8 +1345,8 @@ const CHARS=[
  {id:"sinead",name:"Sinead Biggs",nick:"",say:"shin-AYD BIGZ",from:"Ballylaggin",arc:"gc",role:"supporting",first:2,in:[2,5,6],
   feat:"Kind, practical, unflappable.",about:"Claire and Hugh’s mother and a second mother to Gibsie.",
   job:"Nurse",love:"Peter Biggs",loveS:5,age:"40s",big:"Holds the Biggs family together through Peter’s depression.",bigS:6,later:"Still Gibsie’s safe adult.",laterS:5},
- {id:"sadhbh",name:"Sadhbh Allen",nick:"formerly Gibson",say:"SIVE (rhymes with five)",from:"Ballylaggin",arc:"gc",role:"supporting",first:2,in:[2,5,6],
-  feat:"Polished, image-conscious, grieving.",about:"Gibsie’s mother, widowed in 1995, later married to Keith Allen.",
+ {id:"sadhbh",name:"Sadhbh Allen",nick:"",say:"SIVE (rhymes with five)",from:"Ballylaggin",arc:"gc",role:"supporting",first:2,in:[2,5,6],
+  feat:"Polished, image-conscious, grieving.",about:"Gibsie’s mother, widowed in 1995.",
   job:"—",love:"Joe Gibson (late husband); Keith Allen",loveS:5,age:"40s",
   big:"Learns what happened to her son under her own roof.",bigS:5,
   later:"Stays with Gibsie in Dublin and starts separating from Keith.",laterS:5},
@@ -1479,11 +1479,11 @@ const ETYPES={fam:{name:"Family",c:"var(--fam)",hex:"#6fc3a0"},rom:{name:"Romanc
 /* Family trees as nested units. A unit is {p:[ids], s:spoiler for partnership, kids:[units]}; dead flagged by id list */
 const DEAD={marie:2,teddy:2,joe:5,bethany:5,caoimhe:5};
 const FAMILIES=[
- {name:"The Lynches",c:"var(--ja)",note:"Guardianship passes to the Kavanaghs after the fire.",root:{p:["teddy","marie"],kids:[{p:["darren"]},{p:["joey","aoife"],s:1,kids:[{p:["aj"],s:4}]},{p:["shannon","johnny"],s:1},{p:["tadhg"]},{p:["ollie"]},{p:["sean"]}]}},
- {name:"The Kavanaghs",c:"var(--js)",note:"Johnny is an only child. The Kavanaghs become guardians to all the Lynch children.",root:{p:["johnsr","edel"],kids:[{p:["johnny","shannon"],s:1}]}},
+ {name:"The Lynches",c:"var(--ja)",note:"Teddy and Marie Lynch and their six children.",root:{p:["teddy","marie"],kids:[{p:["darren"]},{p:["joey","aoife"],s:1,kids:[{p:["aj"],s:4}]},{p:["shannon","johnny"],s:1},{p:["tadhg"]},{p:["ollie"]},{p:["sean"]}]}},
+ {name:"The Kavanaghs",c:"var(--js)",note:"Johnny is an only child.",root:{p:["johnsr","edel"],kids:[{p:["johnny","shannon"],s:1}]}},
  {name:"The Molloys",c:"var(--ja)",note:"Aoife and Kevin are twins.",root:{p:["tony","trish"],kids:[{p:["aoife","joey"],s:1,kids:[{p:["aj"],s:4}]},{p:["kevin"]}]}},
  {name:"The Biggses",c:"var(--gc)",note:"Gibsie is practically a third child in this house.",root:{p:["peter","sinead"],kids:[{p:["hugh","lizzie"],s:6},{p:["claire","gibsie"],s:5}]}},
- {name:"The Gibsons & Allens",c:"var(--gc)",note:"Sadhbh remarries Keith Allen after 1995, making Mark Gibsie’s stepbrother.",root:{p:["joe","sadhbh"],s:5,kids:[{p:["gibsie","claire"],s:5},{p:["bethany"]}]},extra:{p:["keith","sadhbh"],s:5,kids:[{p:["mark","caoimhe"],s:5,label:"Keith’s son"}]}},
+ {name:"The Gibsons & Allens",c:"var(--gc)",note:"Gibsie’s family.",root:{p:["joe","sadhbh"],s:5,kids:[{p:["gibsie","claire"],s:5},{p:["bethany"]}]},extra:{p:["keith","sadhbh"],s:5,kids:[{p:["mark","caoimhe"],s:5,label:"Keith’s son"}]}},
  {name:"The Youngs",c:"var(--hl)",note:"Moved from England to Cork in 1991.",root:{p:["mike","catherine"],s:5,kids:[{p:["caoimhe","mark"],s:5},{p:["lizzie","hugh"],s:6}]}}
 ];
 // explicit relations for focus panel
@@ -1536,16 +1536,16 @@ const PLACES=[
  {id:"tommen",name:"Tommen College",kind:"Private school",d:"A fee-paying rugby school with a pitch where Shannon is knocked out on day one. Home to the Winter Ball, the sixth-year common room and endless drama.",b:1,xy:[420,120]},
  {id:"bcs",name:"Ballylaggin Community School (BCS)",kind:"Public school",d:"Joey and Aoife’s school, and where Shannon was relentlessly bullied before transferring.",b:1,xy:[170,140]},
  {id:"sacred",name:"Sacred Heart Primary",kind:"Primary school",d:"Where Lizzie, Hugh, Claire, Gibsie and Shannon were all small together.",b:6,xy:[230,300]},
- {id:"lynch",name:"The Lynch house",kind:"Home · council estate",d:"A cramped, frightening house on the estate. The kitchen is where Binding 13 ends, and the house is lost in Keeping 13.",b:1,xy:[110,250]},
- {id:"kav",name:"The Kavanagh house",kind:"Home",d:"Johnny’s big house in Ballylaggin, where Shannon’s birthday party happens and where the Lynch kids find safety. Later home to Joey, Aoife and AJ’s annex.",b:1,xy:[500,230]},
- {id:"biggs",name:"The Biggs house",kind:"Home",d:"Sinead’s kitchen, Claire’s bedroom where Gibsie sleeps, and the treehouse where Gibsie and Claire grew up.",b:1,xy:[390,320]},
+ {id:"lynch",name:"The Lynch house",kind:"Home · council estate",d:"A cramped, frightening house on the estate, home to Shannon, her parents and her brothers.",b:1,xy:[110,250]},
+ {id:"kav",name:"The Kavanagh house",kind:"Home",d:"Johnny’s big house in Ballylaggin.",b:1,xy:[500,230]},
+ {id:"biggs",name:"The Biggs house",kind:"Home",d:"Sinead’s kitchen, and the treehouse where Gibsie and Claire grew up.",b:1,xy:[390,320]},
  {id:"gibs",name:"The Gibson/Allen house",kind:"Home",d:"Where Gibsie lives with Sadhbh, Keith and, eventually, Mark again. Near the Youngs.",b:5,xy:[450,370]},
  {id:"young",name:"The Young house",kind:"Home",d:"Lizzie’s family home after the move from England.",b:5,xy:[530,330]},
  {id:"garage",name:"Tony Molloy’s garage",kind:"Workplace",d:"Where Joey works as a mechanic, and where Tony becomes the father figure Joey never had.",b:3,xy:[80,90]},
  {id:"bridge",name:"The footbridge",kind:"River crossing",d:"The footbridge over the river where Caoimhe Young was found in April 2000.",b:5,xy:[300,60]},
  {id:"brickley",name:"Brickley House",kind:"Treatment centre",d:"Where Lizzie is admitted for intensive treatment after Halloween 2003.",b:6},
- {id:"cork",name:"Cork City",kind:"Real city",d:"The nearest city to Ballylaggin, for hospitals, nights out and Joey’s worst habits.",b:1,ll:[51.8985,-8.4756]},
- {id:"dublin",name:"Dublin",kind:"Real city",d:"Johnny’s original home and where he has surgery. Gibsie and Sadhbh stay at the Kavanaghs’ Dublin house after the Winter Ball.",b:1,ll:[53.3498,-6.2603]},
+ {id:"cork",name:"Cork City",kind:"Real city",d:"The nearest city to Ballylaggin, for hospitals and nights out.",b:1,ll:[51.8985,-8.4756]},
+ {id:"dublin",name:"Dublin",kind:"Real city",d:"Johnny’s original home and where he has surgery.",b:1,ll:[53.3498,-6.2603]},
  {id:"belfast",name:"Belfast",kind:"Real city",d:"Where Darren Lynch has been living since he left home.",b:2,ll:[54.5973,-5.9301]},
  {id:"royce",name:"Royce College",kind:"Rival school",d:"The playoff opponent whose boot reopens Johnny’s injury.",b:1},
  {id:"england",name:"England & Texas",kind:"Away",d:"The Youngs came from England in 1991. Catherine was in Texas for cancer treatment when Caoimhe died.",b:6}
@@ -1678,15 +1678,15 @@ function renderBooks(){
       </div>
     </div>
     <div class="bk-body">
-      <div><span class="lbl">Main plot</span><p>${esc(b.plot)}</p></div>
+      <div><span class="lbl">Main plot</span><p>${sp(b.n>1&&!b.upcoming?b.n:0,esc(b.plot))}</p></div>
       ${b.upcoming?"":`<div><span class="lbl">Setting</span><p>${esc(b.set)}</p></div>
-      <div><span class="lbl">Main characters</span><div class="names">${b.chars.map(id=>`<button class="name" data-char="${id}">${esc(CH[id].name.replace(/ “.*?”/,""))}</button>`).join("")}</div></div>`}
+      <div><span class="lbl">Main characters</span><div class="names">${b.chars.map(id=>sp(Math.max(b.n>1?b.n:0,CH[id].first>1?CH[id].first:0),`<button class="name" data-char="${id}">${esc(CH[id].name.replace(/ “.*?”/,""))}</button>`)).join("")}</div></div>`}
       <div class="bk-actions">
         ${b.upcoming?`<span class="hiddenmsg">Buy link coming once it’s announced.</span>`:`<a class="btn gold" href="${buyLink(b)}" target="_blank" rel="noopener sponsored">Buy the book</a><button class="btn" data-recap="${b.id}">Recap</button>`}
       </div>
     </div>
   </article>`).join("");
-  wireCovers();
+  wireCovers(); if(typeof applySpoilers==="function")applySpoilers(document.getElementById("books"));
 }
 $("#books").addEventListener("click",e=>{
   const n=e.target.closest("[data-char]");if(n){gotoChar(n.dataset.char);return;}
