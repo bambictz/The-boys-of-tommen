@@ -95,11 +95,11 @@ const COUPLES={
   hl:{name:"Hughie & Lizzie",hl:"rgba(255,160,190,.55)",pen:"#d24c7c"}
 };
 const BOOKS=[
- {t:"Binding 13",c:"#3a5fc4",isbn:["9781728299945","9780349439242"]},
- {t:"Keeping 13",c:"#d8456b",isbn:["9781728299976","9780349439273"]},
- {t:"Saving 6",c:"#7a7f86",isbn:["9781464215995"]},
- {t:"Redeeming 6",c:"#b23aa7",isbn:["9781464216022"]},
- {t:"Taming 7",c:"#1f8d84",isbn:["9781464216053"]},
+ {t:"Binding 13",c:"#3a5fc4",img:"binding-13.jpg",isbn:["9781728299945","9780349439242"]},
+ {t:"Keeping 13",c:"#d8456b",img:"keeping-13.jpg",isbn:["9781728299976","9780349439273"]},
+ {t:"Saving 6",c:"#7a7f86",img:"saving-6.jpg",isbn:["9781464215995"]},
+ {t:"Redeeming 6",c:"#b23aa7",img:"redeeming-6.jpg",isbn:["9781464216022"]},
+ {t:"Taming 7",c:"#1f8d84",img:"taming-7.jpg",isbn:["9781464216053"]},
  {t:"Releasing 10",c:"#c2475a",img:"releasing-10.jpeg",isbn:["9781464237232","9780349439341"]}
 ];
 // six slots: x,y,w,rotation(deg),default couple
@@ -223,9 +223,10 @@ function tape(x,y,w,rot,c){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fil
 const cache={};
 function loadCover(b){
   if(b.t in cache)return Promise.resolve(cache[b.t]);
-  return new Promise(res=>{const srcs=[...(b.img?[b.img]:[]),...b.isbn.map(x=>"https://covers.openlibrary.org/b/isbn/"+x+"-L.jpg?default=false")];let i=0;const next=()=>{if(i>=srcs.length){cache[b.t]=null;return res(null);}
-    const im=new Image();im.crossOrigin="anonymous";
-    im.onload=()=>{if(im.naturalWidth>20){cache[b.t]=im;res(im);}else{i++;next();}};im.onerror=()=>{i++;next();};
+  return new Promise(res=>{const srcs=[...b.isbn.map(x=>"https://covers.openlibrary.org/b/isbn/"+x+"-L.jpg?default=false"),...(b.img?[b.img]:[])];let i=0;const next=()=>{if(i>=srcs.length){cache[b.t]=null;return res(null);}
+    const im=new Image();im.crossOrigin="anonymous";let done=false;
+    const fail=()=>{if(done)return;done=true;im.src="";i++;next();};const tm=setTimeout(fail,5000);
+    im.onload=()=>{if(done)return;clearTimeout(tm);if(im.naturalWidth>20){done=true;cache[b.t]=im;res(im);}else fail();};im.onerror=()=>{clearTimeout(tm);fail();};
     im.src=srcs[i];};next();});
 }
 let allowCovers=true;

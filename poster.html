@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Boys of Tommen · Reading Order Poster</title>
+<title>Boys of Tommen · Reading Order Posters</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{--ink:#0b1420;--navy:#13233a;--gold:#d9a441;--text:#e9eef4;--muted:#9fb0c3}
@@ -36,38 +36,42 @@
 <div class="wrap">
   <div class="stage"><canvas id="cv" width="1080" height="1350" aria-label="Reading order poster preview"></canvas></div>
   <div class="bar">
-    <select id="arc" aria-label="Choose story arc">
-      <option value="all">All books</option>
-      <option value="js">Johnny &amp; Shannon</option>
-      <option value="ja">Joey &amp; Aoife</option>
-      <option value="gc">Gibsie &amp; Claire</option>
-      <option value="hl">Hughie &amp; Lizzie</option>
-    </select>
     <button class="primary" id="dl">Download PNG</button>
   </div>
-  <p class="note" id="note">Covers load from Open Library. If one can’t load, its coloured spine is used instead.</p>
+  <p class="note" id="note">If a cover can’t load, a coloured spine is used instead.</p>
 </div>
 <script>
 const ARCS={js:{name:"Johnny & Shannon",c:"#5aa2d6"},ja:{name:"Joey & Aoife",c:"#e0603f"},gc:{name:"Gibsie & Claire",c:"#f0b93c"},hl:{name:"Hughie & Lizzie",c:"#a68be6"}};
+const TIMEORDER=[["Releasing 10","1991 – Apr 2004"],["Saving 6","Aug 1999 – Dec 2004"],["Binding 13","Jan – Mar 2005"],["Redeeming 6","Jan – Sep 2005"],["Keeping 13","Mar – Sep 2005"],["Taming 7","Aug 2005 – Jan 2006"]];
+const _o=new URLSearchParams(location.search).get("order");
+const ORDER=_o==="time"?"time":_o==="tandem"?"tandem":_o==="full"?"full":"pub";
+const SEC=Math.max(0,Math.min(7,parseInt(new URLSearchParams(location.search).get("sec")||"0",10)||0));
+// Full timeline tandem guide by @openbook.bookclub
+const FULL=[{"t":"1991 – 2000","s":[["R10","Part 1"],["R10","Part 2"],["R10","Start Part 3"],["R10","First Holy Communion & First Dead Body"],["T7","Prologue"],["R10","Finish Part 3 from Best Friends Forever"],["R10","Part 4"],["R10","Part 5"],["R10","Part 6"],["R10","Part 7"],["R10","Part 8"],["R10","Part 9"],["R10","Part 10"],["R10","Part 11"],["S6","The Meet Cute"],["S6","First Year: The Monsters Under My Bed"],["R10","Part 12"],["S6","Anyone But Her"],["S6","Hit Me With Those Green Eyes"],["S6","You Are Just Like Him"],["S6","Now You Know Why"],["R10","Part 13"],["R10","Part 14"],["R10","Part 15"],["R10","Part 16"],["R10","Out With the Old, In With the New"]]},{"t":"2001 – 2002","s":[["R10","Sound the Alarm"],["S6","Second Year: She’s Not Your Problem, Lad"],["S6","Unwilling Chaperones"],["S6","This Is Not a Date"],["S6","Take It Easy Lad, It’s Not That Deep"],["R10","Get Over It"],["S6","Congratulations"],["R10","So This Is Thirteen"],["S6","Third Year"],["R10","Start Part 17"],["R10","Everything’s Just Peachy"],["S6","Fourth Year: I’ll Be With You"],["R10","Girls of Tommen"],["R10","Hypothetical Scenarios and the Top 1 Percent"],["S6","Meet the Gobshites"],["R10","Heaven on Earth"],["R10","Picking Outfits and Pushing Limits"],["R10","When the Cat’s Away the Kittens Will Play"],["R10","Drunken Fumbles"],["R10","Like a Shark Smelling Blood"],["R10","The Dark Days Aren’t Over"]]},{"t":"2003","s":[["R10","Plucking Up Courage"],["S6","The Demons in Your Head"],["S6","I’ll Be Seeing Ya, Molloy"],["R10","You’re My Baby"],["R10","Raised to Be a Gentleman"],["R10","Birthday Trips to the Beach"],["R10","School’s Out for the Summer"],["R10","Dibs, He’s Mine"],["R10","Take Me to the Clouds Above"],["S6","Fifth Year: You Don’t Hit Girls"],["R10","The Summer of Love"],["R10","Close Encounters & Even Closer Calls"],["R10","Renegotiating the Date"],["R10","Summer, Saunas & Shivers"],["S6","New School Year, Same Old Me"],["R10","Part 18"],["R10","Part 19"],["R10","Start Part 20"],["R10","You Can Hold My Hand"],["S6","Christmas Wishes & Joyrides"],["S6","I Don’t Want to Go Home"],["S6","I Care Too Much"],["R10","Maybe We Can Be Friends"],["R10","Stolen Burgers & Kisses"],["R10","Where the Hell Were You, Daddy"],["S6","How’s Your Halo"]]},{"t":"2004","s":[["S6","Knocking on Danielle’s Door"],["R10","New Year, New Me"],["R10","I’ll Do It"],["R10","Little White Lies"],["S6","I Will Always Stick Up for You"],["S6","Don’t Pretend You Haven’t Noticed"],["S6","Maybe You’re the Dangerous One"],["S6","This Is All on You"],["R10","Start Part 21"],["R10","Just Friends"],["S6","Wilful Girls & Wuthering Willpower"],["R10","Close Your Eyes, Sweetheart"],["R10","It’s Nice to Have a Friend"],["S6","The One Word Game"],["S6","Honor Restored"],["S6","Blue Eyes and Blue Balls"],["S6","Do You Have a Death Wish"],["R10","This Is Me Trying"],["S6","Find You in the Dark"],["S6","Interrupted by a Flanker"],["R10","Comfortable Companions"],["S6","Casual Sex Without the Sex"],["R10","Fresh Out the Slammer"],["R10","Goodbye, My Lover (end of book)"],["S6","The Door’s Always Open"],["S6","Continue Fifth Year"],["S6","Potty Training & Deep Talks"],["S6","Bonus scene"],["S6","Summer Loving, I Got Me a Tat"],["S6","Finish Fifth Year"],["S6","Finish Sixth Year"],["S6","I’m Trying to Fix Me (end of book)"]]},{"t":"2005 · Jan – Mar","s":[["R6","Part 1 · start, Ch 1–13"],["R6","Ch 14"],["B13","Ch 1–5"],["R6","Ch 15–19"],["B13","Ch 6–11"],["R6","Ch 20–25"],["B13","Ch 12–14"],["R6","Ch 26–28"],["B13","Ch 15–17"],["R6","Ch 29"],["B13","Ch 18"],["R6","Ch 30"],["B13","Ch 19"],["R6","Ch 31"],["B13","Ch 20–27"],["B13","Extra chapter: Booster Seats & Beating Hearts"],["R6","Ch 32–35"],["B13","Ch 28–31"],["R6","Ch 36–38"],["B13","Ch 32–33"],["R6","Ch 39"],["B13","Ch 34–38"],["R6","Ch 40–43"],["B13","Ch 39"],["R6","Ch 44–45"],["B13","Ch 40"],["B13","B&N extra scene"],["R6","Ch 46–49"],["B13","Ch 41–48"],["R6","Ch 50"],["B13","Ch 49–53"],["R6","Ch 51–54"],["B13","Ch 54–55"],["R6","Ch 55–56"]]},{"t":"2005 · Mar – Apr","s":[["B13","Ch 56"],["R6","Ch 57–64"],["B13","Ch 57–63"],["B13","B&N extra scene"],["R6","Ch 65–67"],["B13","Ch 64–67"],["R6","Ch 68–69"],["B13","Ch 68 (end of book)"],["R6","Ch 70"],["K13","Ch 1 (start)"],["R6","Ch 71"],["K13","Ch 2–3"],["R6","Ch 72–77"],["K13","Ch 4–10"],["R6","Ch 78"],["K13","Ch 11–12"],["R6","Ch 79"],["K13","Ch 13–17"],["R6","Ch 80"],["K13","Ch 18"],["R6","Ch 81"],["K13","Ch 19–20"],["R6","Ch 82–83"],["K13","Ch 21"],["R6","Ch 84"],["K13","Ch 22–23"],["R6","Ch 85–87"],["K13","Ch 24–37"],["R6","Ch 88–92"],["K13","Ch 38–52"]]},{"t":"2005 · May – Jul","s":[["K13","Ch 53"],["R6","Ch 93–95"],["K13","Ch 54–59"],["R6","Ch 96–97"],["K13","Ch 60–61"],["R6","Ch 98–101"],["K13","Ch 62"],["R6","Ch 102–106"],["K13","Ch 63–65"],["R6","Ch 107–108"],["K13","Ch 66–67"],["R6","Ch 109"],["K13","Ch 68"],["R6","Ch 110–113"],["K13","Ch 69–72"],["R6","Ch 114"],["K13","Ch 73"],["R6","Ch 115–117"],["K13","Ch 74"],["R6","Ch 118–119"],["K13","Ch 75–76"],["R6","Ch 120–121"],["K13","Ch 77"],["R6","Ch 122–123"],["K13","Ch 78–80"],["K13","Extra chapter: Tender Hearts and Chicken"],["R6","Ch 124–125"],["K13","Ch 81"]]},{"t":"Aug 2005 – Jan 2006","s":[["R6","Ch 126–131"],["T7","Ch 1–9 (start)"],["R6","Ch 132–140"],["T7","Ch 10"],["K13","Ch 82 (end of book)"],["R6","Ch 141–143"],["T7","Ch 11"],["R6","Ch 144"],["T7","Ch 12"],["R6","Ch 145"],["T7","Ch 13–16"],["R6","Ch 146 (end of main story)"],["T7","Ch 17–66"],["R6","Bonus scene"],["T7","Ch 67"],["R6","Epilogue: King of My Heart"],["T7","Ch 68–84 (end of book)"]]}];
+const BK={B13:{c:"#4f86e0",i:0,t:"Binding 13"},K13:{c:"#e8558a",i:1,t:"Keeping 13"},S6:{c:"#e2604a",i:2,t:"Saving 6"},R6:{c:"#37b7c9",i:3,t:"Redeeming 6"},T7:{c:"#38b48f",i:4,t:"Taming 7"},R10:{c:"#f0a35e",i:5,t:"Releasing 10"}};
+// Tandem reading guide by @archivesofashley (Keeping 13 + Redeeming 6)
+const TANDEM=[["k","Ch 1"],["r","Part 5 · Ch 12"],["k","Ch 2–3"],["r","Part 5 · Ch 13–14"],["r","Part 6 · all chapters"],["r","Part 7 · Ch 1"],["k","Ch 4–10"],["r","Part 7 · Ch 2"],["k","Ch 11–14"],["r","Part 7 · Ch 3–4"],["k","Ch 15–17"],["r","Part 7 · Ch 5"],["k","Ch 18–20"],["r","Part 7 · Ch 6–9"],["k","Ch 21"],["r","Part 7 · Ch 10"],["k","Ch 22–23"],["r","Part 7 · Ch 11–12"],["k","Ch 24–34"],["r","Part 8 · Ch 1–5"],["k","Ch 35–53"],["r","Part 8 · Ch 6–8"],["k","Ch 54–59"],["r","Part 9 · Ch 1–2"],["k","Ch 60–61"],["r","Part 9 · Ch 3–6"],["k","Ch 62"],["r","Part 9 · Ch 7–11"],["k","Ch 63"],["r","Part 9 · Ch 12–13"],["k","Ch 64–67"],["r","Part 9 · Ch 14–15"],["k","Ch 68"],["r","Part 9 · Ch 16–17"],["k","Ch 69–70"],["r","Part 9 · Ch 18"],["k","Ch 71"],["r","Part 9 · Ch 19"],["k","Ch 72–73"],["r","Part 10 · Ch 1–3"],["k","Ch 74–76"],["r","Part 10 · Ch 4–5"],["k","Ch 77"],["r","Part 10 · Ch 6"],["k","Ch 78"],["r","Part 10 · Ch 7–10"],["k","Ch 79–80"],["r","Part 10 · Ch 11–17"],["k","Ch 81"],["r","Part 11 · all chapters"],["r","Part 12 · Ch 1–4"],["k","Ch 82"],["r","The rest of the book"]];
 const BOOKS=[
- {n:1,t:"Binding 13",y:2018,a:"js",isbn:["9781728299945","9780349439242"]},
- {n:2,t:"Keeping 13",y:2018,a:"js",isbn:["9781728299976","9780349439273"]},
- {n:3,t:"Saving 6",y:2023,a:"ja",isbn:["9781464215995"]},
- {n:4,t:"Redeeming 6",y:2023,a:"ja",isbn:["9781464216022"]},
- {n:5,t:"Taming 7",y:2024,a:"gc",isbn:["9781464216053"]},
+ {n:1,t:"Binding 13",y:2018,a:"js",img:"binding-13.jpg",isbn:["9781728299945","9780349439242"]},
+ {n:2,t:"Keeping 13",y:2018,a:"js",img:"keeping-13.jpg",isbn:["9781728299976","9780349439273"]},
+ {n:3,t:"Saving 6",y:2023,a:"ja",img:"saving-6.jpg",isbn:["9781464215995"]},
+ {n:4,t:"Redeeming 6",y:2023,a:"ja",img:"redeeming-6.jpg",isbn:["9781464216022"]},
+ {n:5,t:"Taming 7",y:2024,a:"gc",img:"taming-7.jpg",isbn:["9781464216053"]},
  {n:6,t:"Releasing 10",y:2025,a:"hl",img:"releasing-10.jpeg",isbn:["9781464237232","9780349439341"]}
 ];
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
 const cache={};
 function loadCover(b){
   if(cache[b.n]!==undefined) return Promise.resolve(cache[b.n]);
-  return new Promise(res=>{const srcs=[...(b.img?[b.img]:[]),...b.isbn.map(x=>"https://covers.openlibrary.org/b/isbn/"+x+"-L.jpg?default=false")];
+  return new Promise(res=>{const srcs=[...b.isbn.map(x=>"https://covers.openlibrary.org/b/isbn/"+x+"-L.jpg?default=false"),...(b.img?[b.img]:[])];
     let i=0;
     const tryNext=()=>{
       if(i>=srcs.length){cache[b.n]=null;return res(null);}
-      const img=new Image();img.crossOrigin="anonymous";
-      img.onload=()=>{if(img.naturalWidth>20){cache[b.n]=img;res(img);}else{i++;tryNext();}};
-      img.onerror=()=>{i++;tryNext();};
+      const img=new Image();img.crossOrigin="anonymous";let done=false;
+      const fail=()=>{if(done)return;done=true;img.src="";i++;tryNext();};
+      const tm=setTimeout(fail,5000);
+      img.onload=()=>{if(done)return;clearTimeout(tm);if(img.naturalWidth>20){done=true;cache[b.n]=img;res(img);}else fail();};
+      img.onerror=()=>{clearTimeout(tm);fail();};
       img.src=srcs[i];
     };tryNext();
   });
@@ -77,14 +81,98 @@ function spine(b,x,y,w,h){
   const c=ARCS[b.a].c;const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,c);g.addColorStop(1,"#0b1420");
   ctx.fillStyle=g;rr(x,y,w,h,10);ctx.fill();
   ctx.fillStyle="rgba(255,255,255,.9)";ctx.textAlign="center";
-  ctx.font="160px 'Bebas Neue'";ctx.fillText(b.t.split(" ")[1],x+w/2,y+h*0.58);
-  ctx.font="600 30px 'Fraunces'";ctx.fillText(b.t.split(" ")[0],x+w/2,y+h*0.78);
+  ctx.font=Math.round(w*0.55)+"px 'Bebas Neue'";ctx.fillText(b.t.split(" ")[1],x+w/2,y+h*0.58);
+  ctx.font="600 "+Math.round(w*0.1)+"px 'Fraunces'";ctx.fillText(b.t.split(" ")[0],x+w/2,y+h*0.78);
 }
 let useCovers=true;
+async function drawTandem(){
+  const W=1080,H=1350;
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#13233a");bg.addColorStop(1,"#070d16");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(180,205,230,.06)";ctx.lineWidth=2;
+  for(let i=0;i<140;i++){const x=(i*73)%W,y=(i*131)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-14,y+46);ctx.stroke();}
+  const K={c:"#e8558a",t:"Keeping 13",b:BOOKS[1]},R={c:"#37b7c9",t:"Redeeming 6",b:BOOKS[3]};
+  // header
+  ctx.textAlign="center";ctx.fillStyle="#d9a441";ctx.font="32px 'Bebas Neue'";ctx.fillText("THE BOYS OF TOMMEN · CHLOE WALSH",W/2,70);
+  ctx.fillStyle="#e9eef4";ctx.font="700 72px 'Fraunces'";ctx.fillText("Tandem Read",W/2,146);
+  ctx.fillStyle="#9fb0c3";ctx.font="26px 'Source Sans 3'";ctx.fillText("Keeping 13 + Redeeming 6, side by side · best for a reread",W/2,186);
+  // covers either side of title
+  const cw=84,ch=126;
+  for(const [bk,x] of [[K.b,44],[R.b,W-44-cw]]){
+    ctx.save();ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.fillStyle="#000";rr(x,40,cw,ch,6);ctx.fill();ctx.restore();
+    const img=useCovers?await loadCover(bk):null;
+    if(img){ctx.save();rr(x,40,cw,ch,6);ctx.clip();const r=Math.max(cw/img.naturalWidth,ch/img.naturalHeight);ctx.drawImage(img,x+(cw-img.naturalWidth*r)/2,40+(ch-img.naturalHeight*r)/2,img.naturalWidth*r,img.naturalHeight*r);ctx.restore();}
+    else spine(bk,x,40,cw,ch);
+  }
+  // legend
+  const ly=232;ctx.font="600 24px 'Source Sans 3'";
+  const items=[[K.c,"Keeping 13"],[R.c,"Redeeming 6"]];let lx=W/2-200;
+  for(const [c,t] of items){ctx.fillStyle=c;rr(lx,ly-20,26,26,6);ctx.fill();ctx.fillStyle="#e9eef4";ctx.textAlign="left";ctx.fillText(t,lx+36,ly);lx+=230;}
+  ctx.textAlign="center";ctx.fillStyle="#9fb0c3";ctx.font="italic 21px 'Source Sans 3'";
+  ctx.fillText("Read Binding 13 first. Starts at Keeping 13 ch 1 and Redeeming 6 Part 5, ch 12.",W/2,276);
+  // steps in 3 columns
+  const cols=3,per=Math.ceil(TANDEM.length/cols),colW=318,gap=18,x0=(W-(cols*colW+(cols-1)*gap))/2,y0=304,rowH=Math.min(54,(H-y0-130)/per);
+  TANDEM.forEach(([b,txt],i)=>{
+    const col=Math.floor(i/per),row=i%per,x=x0+col*(colW+gap),y=y0+row*rowH;
+    const c=b==="k"?K.c:R.c;
+    ctx.fillStyle="rgba(255,255,255,.05)";rr(x,y,colW,rowH-6,9);ctx.fill();
+    ctx.fillStyle=c;rr(x,y,8,rowH-6,4);ctx.fill();
+    ctx.textAlign="right";ctx.fillStyle="#d9a441";ctx.font="27px 'Bebas Neue'";ctx.fillText(String(i+1),x+50,y+(rowH-6)/2+9);
+    ctx.textAlign="left";ctx.fillStyle=c;ctx.font="25px 'Bebas Neue'";ctx.fillText(b==="k"?"K13":"R6",x+62,y+(rowH-6)/2+9);
+    ctx.fillStyle="#e9eef4";ctx.font="600 21px 'Source Sans 3'";ctx.fillText(txt,x+108,y+(rowH-6)/2+8);
+  });
+  ctx.textAlign="center";ctx.fillStyle="#9fb0c3";ctx.font="italic 22px 'Source Sans 3'";
+  ctx.fillText("Tandem guide by @archivesofashley",W/2,H-70);
+  ctx.fillStyle="#d9a441";ctx.font="34px 'Bebas Neue'";ctx.fillText("READERSATLAS.COM  ·  @READERS.ATLAS",W/2,H-28);
+  sendHeight();
+}
+async function drawFull(){
+  const W=1080,H=1350,sec=FULL[SEC];
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#13233a");bg.addColorStop(1,"#070d16");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="rgba(180,205,230,.06)";ctx.lineWidth=2;
+  for(let i=0;i<140;i++){const x=(i*73)%W,y=(i*131)%H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-14,y+46);ctx.stroke();}
+  // header (left aligned, covers on right)
+  ctx.textAlign="left";ctx.fillStyle="#d9a441";ctx.font="32px 'Bebas Neue'";ctx.fillText("TIMELINE TANDEM READ  ·  PART "+(SEC+1)+" OF "+FULL.length,60,78);
+  ctx.fillStyle="#e9eef4";ctx.font="700 82px 'Fraunces'";ctx.fillText(sec.t,60,168);
+  ctx.fillStyle="#9fb0c3";ctx.font="26px 'Source Sans 3'";ctx.fillText("Every book in story order · best for a reread",60,212);
+  // books in this section: covers + legend
+  const used=[...new Set(sec.s.map(r=>r[0]))].sort((a,b)=>BK[a].i-BK[b].i);
+  const cw=78,ch=117;let cx=W-60-cw;
+  for(const k of used.slice().reverse()){
+    const b=BOOKS.find(x=>x.t===BK[k].t);
+    ctx.save();ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=16;ctx.shadowOffsetY=8;ctx.fillStyle="#000";rr(cx,48,cw,ch,6);ctx.fill();ctx.restore();
+    const img=useCovers?await loadCover(b):null;
+    if(img){ctx.save();rr(cx,48,cw,ch,6);ctx.clip();const r=Math.max(cw/img.naturalWidth,ch/img.naturalHeight);ctx.drawImage(img,cx+(cw-img.naturalWidth*r)/2,48+(ch-img.naturalHeight*r)/2,img.naturalWidth*r,img.naturalHeight*r);ctx.restore();}
+    else spine(b,cx,48,cw,ch);
+    ctx.fillStyle=BK[k].c;rr(cx,48+ch+8,cw,8,4);ctx.fill();
+    cx-=cw+14;
+  }
+  let lx=60;ctx.font="600 22px 'Source Sans 3'";
+  for(const k of used){ctx.fillStyle=BK[k].c;rr(lx,240,22,22,5);ctx.fill();ctx.fillStyle="#e9eef4";ctx.fillText(BK[k].t,lx+30,259);lx+=ctx.measureText(BK[k].t).width+60;}
+  // two columns of steps
+  const n=sec.s.length,per=Math.ceil(n/2),colW=470,gap=20,x0=(W-(2*colW+gap))/2,y0=290,rowH=Math.min(62,(H-y0-110)/per);
+  sec.s.forEach(([k,txt],i)=>{
+    const col=Math.floor(i/per),row=i%per,x=x0+col*(colW+gap),y=y0+row*rowH,h=rowH-6,mid=y+h/2;
+    ctx.fillStyle="rgba(255,255,255,.05)";rr(x,y,colW,h,9);ctx.fill();
+    ctx.fillStyle=BK[k].c;rr(x,y,8,h,4);ctx.fill();
+    ctx.strokeStyle="rgba(233,238,244,.55)";ctx.lineWidth=2;rr(x+22,mid-11,22,22,5);ctx.stroke();
+    ctx.textAlign="left";ctx.fillStyle=BK[k].c;ctx.font="25px 'Bebas Neue'";ctx.fillText(k,x+56,mid+9);
+    let fs=21;ctx.font="600 "+fs+"px 'Source Sans 3'";const maxW=colW-112;
+    while(ctx.measureText(txt).width>maxW&&fs>14){fs--;ctx.font="600 "+fs+"px 'Source Sans 3'";}
+    ctx.fillStyle="#e9eef4";ctx.fillText(txt,x+104,mid+7);
+  });
+  ctx.textAlign="center";ctx.fillStyle="#9fb0c3";ctx.font="italic 22px 'Source Sans 3'";
+  ctx.fillText("Timeline tandem guide by @openbook.bookclub",W/2,H-66);
+  ctx.fillStyle="#d9a441";ctx.font="34px 'Bebas Neue'";ctx.fillText("READERSATLAS.COM  ·  @READERS.ATLAS",W/2,H-26);
+  sendHeight();
+}
 async function draw(){
   await document.fonts.ready;
-  const arc=document.getElementById("arc").value;
-  const list=BOOKS.filter(b=>arc==="all"||b.a===arc);
+  if(ORDER==="full")return drawFull();
+  if(ORDER==="tandem")return drawTandem();
+  const time=ORDER==="time";
+  const list=time?TIMEORDER.map(([t,when],i)=>({...BOOKS.find(b=>b.t===t),pos:i+1,sub:when})):BOOKS.map(b=>({...b,pos:b.n,sub:String(b.y)}));
   const W=1080,H=1350;
   // background: rainy night
   const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#13233a");bg.addColorStop(1,"#070d16");
@@ -96,8 +184,8 @@ async function draw(){
   // header
   ctx.textAlign="center";ctx.fillStyle="#d9a441";ctx.font="44px 'Bebas Neue'";
   ctx.fillText("THE BOYS OF TOMMEN · CHLOE WALSH",W/2,92);
-  ctx.fillStyle="#e9eef4";ctx.font="700 78px 'Fraunces'";ctx.fillText(arc==="all"?"Reading Order":ARCS[arc].name,W/2,178);
-  ctx.fillStyle="#9fb0c3";ctx.font="28px 'Source Sans 3'";ctx.fillText("Ballylaggin, Co. Cork · in recommended order",W/2,224);
+  ctx.fillStyle="#e9eef4";ctx.font="700 78px 'Fraunces'";ctx.fillText(time?"Timeline Order":"Publication Order",W/2,178);
+  ctx.fillStyle="#9fb0c3";ctx.font="28px 'Source Sans 3'";ctx.fillText(time?"In the order the story happens · great for a reread":"In the order they were released · how to read them",W/2,224);
   // grid
   const cols=list.length<=2?2:3, rows=Math.ceil(list.length/cols);
   const cw=list.length<=2?330:list.length<=3?290:240, ch=cw*1.5, gapX=list.length<=3?48:70, gapY=105;
@@ -117,31 +205,29 @@ async function draw(){
     else spine(b,x,y,cw,ch);
     // number badge
     ctx.fillStyle="#d9a441";ctx.beginPath();ctx.arc(x+8,y+8,34,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#1a1205";ctx.font="46px 'Bebas Neue'";ctx.textAlign="center";ctx.fillText(String(b.n),x+8,y+24);
+    ctx.fillStyle="#1a1205";ctx.font="46px 'Bebas Neue'";ctx.textAlign="center";ctx.fillText(String(b.pos),x+8,y+24);
     // caption
     ctx.fillStyle="#e9eef4";ctx.font="600 34px 'Fraunces'";ctx.fillText(b.t,x+cw/2,y+ch+50);
     const tw=ctx.measureText(b.t).width;ctx.fillStyle=ARCS[b.a].c;ctx.beginPath();ctx.arc(x+cw/2-tw/2-18,y+ch+40,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle="#9fb0c3";ctx.font="24px 'Source Sans 3'";ctx.fillText(String(b.y),x+cw/2,y+ch+82);
+    ctx.fillStyle="#9fb0c3";ctx.font="24px 'Source Sans 3'";ctx.fillText(b.sub,x+cw/2,y+ch+82);
   }
-  if(arc==="all"){ctx.fillStyle="#9fb0c3";ctx.font="italic 26px 'Source Sans 3'";ctx.textAlign="center";
-    ctx.fillText("Releasing 10 is set first in time, but read it last: it spoils Taming 7.",W/2,H-78);}
+  ctx.fillStyle="#9fb0c3";ctx.font="italic 26px 'Source Sans 3'";ctx.textAlign="center";
+  ctx.fillText(time?"Redeeming 6 runs alongside the 13s. Taming 7 opens with a May 1995 prologue.":"Releasing 10 is set first in time, but read it last: it spoils Taming 7.",W/2,H-78);
   ctx.fillStyle="#d9a441";ctx.font="34px 'Bebas Neue'";ctx.textAlign="center";
   ctx.fillText("READERSATLAS.COM  ·  @READERS.ATLAS",W/2,H-30);
   sendHeight();
 }
 function download(){
   try{
-    cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="boys-of-tommen-reading-order.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
+    cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="boys-of-tommen-"+(ORDER==="full"?"timeline-tandem-"+(SEC+1):ORDER==="tandem"?"tandem-read":ORDER==="time"?"timeline-order":"publication-order")+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");
   }catch(e){
     useCovers=false;document.getElementById("note").textContent="Your browser blocked the cover images for download, so this PNG uses the coloured spines.";
     draw().then(download);
   }
 }
 function sendHeight(){try{parent.postMessage({posterHeight:document.body.scrollHeight},"*");}catch(e){}}
-document.getElementById("arc").addEventListener("change",draw);
 document.getElementById("dl").addEventListener("click",download);
 window.addEventListener("resize",sendHeight);
-const p=new URLSearchParams(location.search).get("arc");if(p&&ARCS[p])document.getElementById("arc").value=p;
 draw();
 </script>
 <!-- Privacy-friendly visit counts (GoatCounter: no cookies, no personal data) -->

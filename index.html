@@ -8,670 +8,6 @@
 <meta name="theme-color" content="#0b1420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<style>/* Leaflet 1.9.4 */
-/* required styles */
-
-.leaflet-pane,
-.leaflet-tile,
-.leaflet-marker-icon,
-.leaflet-marker-shadow,
-.leaflet-tile-container,
-.leaflet-pane > svg,
-.leaflet-pane > canvas,
-.leaflet-zoom-box,
-.leaflet-image-layer,
-.leaflet-layer {
-	position: absolute;
-	left: 0;
-	top: 0;
-	}
-.leaflet-container {
-	overflow: hidden;
-	}
-.leaflet-tile,
-.leaflet-marker-icon,
-.leaflet-marker-shadow {
-	-webkit-user-select: none;
-	   -moz-user-select: none;
-	        user-select: none;
-	  -webkit-user-drag: none;
-	}
-/* Prevents IE11 from highlighting tiles in blue */
-.leaflet-tile::selection {
-	background: transparent;
-}
-/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
-.leaflet-safari .leaflet-tile {
-	image-rendering: -webkit-optimize-contrast;
-	}
-/* hack that prevents hw layers "stretching" when loading new tiles */
-.leaflet-safari .leaflet-tile-container {
-	width: 1600px;
-	height: 1600px;
-	-webkit-transform-origin: 0 0;
-	}
-.leaflet-marker-icon,
-.leaflet-marker-shadow {
-	display: block;
-	}
-/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
-/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
-.leaflet-container .leaflet-overlay-pane svg {
-	max-width: none !important;
-	max-height: none !important;
-	}
-.leaflet-container .leaflet-marker-pane img,
-.leaflet-container .leaflet-shadow-pane img,
-.leaflet-container .leaflet-tile-pane img,
-.leaflet-container img.leaflet-image-layer,
-.leaflet-container .leaflet-tile {
-	max-width: none !important;
-	max-height: none !important;
-	width: auto;
-	padding: 0;
-	}
-
-.leaflet-container img.leaflet-tile {
-	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
-	mix-blend-mode: plus-lighter;
-}
-
-.leaflet-container.leaflet-touch-zoom {
-	-ms-touch-action: pan-x pan-y;
-	touch-action: pan-x pan-y;
-	}
-.leaflet-container.leaflet-touch-drag {
-	-ms-touch-action: pinch-zoom;
-	/* Fallback for FF which doesn't support pinch-zoom */
-	touch-action: none;
-	touch-action: pinch-zoom;
-}
-.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
-	-ms-touch-action: none;
-	touch-action: none;
-}
-.leaflet-container {
-	-webkit-tap-highlight-color: transparent;
-}
-.leaflet-container a {
-	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
-}
-.leaflet-tile {
-	filter: inherit;
-	visibility: hidden;
-	}
-.leaflet-tile-loaded {
-	visibility: inherit;
-	}
-.leaflet-zoom-box {
-	width: 0;
-	height: 0;
-	-moz-box-sizing: border-box;
-	     box-sizing: border-box;
-	z-index: 800;
-	}
-/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
-.leaflet-overlay-pane svg {
-	-moz-user-select: none;
-	}
-
-.leaflet-pane         { z-index: 400; }
-
-.leaflet-tile-pane    { z-index: 200; }
-.leaflet-overlay-pane { z-index: 400; }
-.leaflet-shadow-pane  { z-index: 500; }
-.leaflet-marker-pane  { z-index: 600; }
-.leaflet-tooltip-pane   { z-index: 650; }
-.leaflet-popup-pane   { z-index: 700; }
-
-.leaflet-map-pane canvas { z-index: 100; }
-.leaflet-map-pane svg    { z-index: 200; }
-
-.leaflet-vml-shape {
-	width: 1px;
-	height: 1px;
-	}
-.lvml {
-	behavior: url(#default#VML);
-	display: inline-block;
-	position: absolute;
-	}
-
-
-/* control positioning */
-
-.leaflet-control {
-	position: relative;
-	z-index: 800;
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
-	pointer-events: auto;
-	}
-.leaflet-top,
-.leaflet-bottom {
-	position: absolute;
-	z-index: 1000;
-	pointer-events: none;
-	}
-.leaflet-top {
-	top: 0;
-	}
-.leaflet-right {
-	right: 0;
-	}
-.leaflet-bottom {
-	bottom: 0;
-	}
-.leaflet-left {
-	left: 0;
-	}
-.leaflet-control {
-	float: left;
-	clear: both;
-	}
-.leaflet-right .leaflet-control {
-	float: right;
-	}
-.leaflet-top .leaflet-control {
-	margin-top: 10px;
-	}
-.leaflet-bottom .leaflet-control {
-	margin-bottom: 10px;
-	}
-.leaflet-left .leaflet-control {
-	margin-left: 10px;
-	}
-.leaflet-right .leaflet-control {
-	margin-right: 10px;
-	}
-
-
-/* zoom and fade animations */
-
-.leaflet-fade-anim .leaflet-popup {
-	opacity: 0;
-	-webkit-transition: opacity 0.2s linear;
-	   -moz-transition: opacity 0.2s linear;
-	        transition: opacity 0.2s linear;
-	}
-.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
-	opacity: 1;
-	}
-.leaflet-zoom-animated {
-	-webkit-transform-origin: 0 0;
-	    -ms-transform-origin: 0 0;
-	        transform-origin: 0 0;
-	}
-svg.leaflet-zoom-animated {
-	will-change: transform;
-}
-
-.leaflet-zoom-anim .leaflet-zoom-animated {
-	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
-	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
-	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
-	}
-.leaflet-zoom-anim .leaflet-tile,
-.leaflet-pan-anim .leaflet-tile {
-	-webkit-transition: none;
-	   -moz-transition: none;
-	        transition: none;
-	}
-
-.leaflet-zoom-anim .leaflet-zoom-hide {
-	visibility: hidden;
-	}
-
-
-/* cursors */
-
-.leaflet-interactive {
-	cursor: pointer;
-	}
-.leaflet-grab {
-	cursor: -webkit-grab;
-	cursor:    -moz-grab;
-	cursor:         grab;
-	}
-.leaflet-crosshair,
-.leaflet-crosshair .leaflet-interactive {
-	cursor: crosshair;
-	}
-.leaflet-popup-pane,
-.leaflet-control {
-	cursor: auto;
-	}
-.leaflet-dragging .leaflet-grab,
-.leaflet-dragging .leaflet-grab .leaflet-interactive,
-.leaflet-dragging .leaflet-marker-draggable {
-	cursor: move;
-	cursor: -webkit-grabbing;
-	cursor:    -moz-grabbing;
-	cursor:         grabbing;
-	}
-
-/* marker & overlays interactivity */
-.leaflet-marker-icon,
-.leaflet-marker-shadow,
-.leaflet-image-layer,
-.leaflet-pane > svg path,
-.leaflet-tile-container {
-	pointer-events: none;
-	}
-
-.leaflet-marker-icon.leaflet-interactive,
-.leaflet-image-layer.leaflet-interactive,
-.leaflet-pane > svg path.leaflet-interactive,
-svg.leaflet-image-layer.leaflet-interactive path {
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
-	pointer-events: auto;
-	}
-
-/* visual tweaks */
-
-.leaflet-container {
-	background: #ddd;
-	outline-offset: 1px;
-	}
-.leaflet-container a {
-	color: #0078A8;
-	}
-.leaflet-zoom-box {
-	border: 2px dotted #38f;
-	background: rgba(255,255,255,0.5);
-	}
-
-
-/* general typography */
-.leaflet-container {
-	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
-	font-size: 12px;
-	font-size: 0.75rem;
-	line-height: 1.5;
-	}
-
-
-/* general toolbar styles */
-
-.leaflet-bar {
-	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
-	border-radius: 4px;
-	}
-.leaflet-bar a {
-	background-color: #fff;
-	border-bottom: 1px solid #ccc;
-	width: 26px;
-	height: 26px;
-	line-height: 26px;
-	display: block;
-	text-align: center;
-	text-decoration: none;
-	color: black;
-	}
-.leaflet-bar a,
-.leaflet-control-layers-toggle {
-	background-position: 50% 50%;
-	background-repeat: no-repeat;
-	display: block;
-	}
-.leaflet-bar a:hover,
-.leaflet-bar a:focus {
-	background-color: #f4f4f4;
-	}
-.leaflet-bar a:first-child {
-	border-top-left-radius: 4px;
-	border-top-right-radius: 4px;
-	}
-.leaflet-bar a:last-child {
-	border-bottom-left-radius: 4px;
-	border-bottom-right-radius: 4px;
-	border-bottom: none;
-	}
-.leaflet-bar a.leaflet-disabled {
-	cursor: default;
-	background-color: #f4f4f4;
-	color: #bbb;
-	}
-
-.leaflet-touch .leaflet-bar a {
-	width: 30px;
-	height: 30px;
-	line-height: 30px;
-	}
-.leaflet-touch .leaflet-bar a:first-child {
-	border-top-left-radius: 2px;
-	border-top-right-radius: 2px;
-	}
-.leaflet-touch .leaflet-bar a:last-child {
-	border-bottom-left-radius: 2px;
-	border-bottom-right-radius: 2px;
-	}
-
-/* zoom control */
-
-.leaflet-control-zoom-in,
-.leaflet-control-zoom-out {
-	font: bold 18px 'Lucida Console', Monaco, monospace;
-	text-indent: 1px;
-	}
-
-.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
-	font-size: 22px;
-	}
-
-
-/* layers control */
-
-.leaflet-control-layers {
-	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
-	background: #fff;
-	border-radius: 5px;
-	}
-.leaflet-control-layers-toggle {
-	background-image: url(images/layers.png);
-	width: 36px;
-	height: 36px;
-	}
-.leaflet-retina .leaflet-control-layers-toggle {
-	background-image: url(images/layers-2x.png);
-	background-size: 26px 26px;
-	}
-.leaflet-touch .leaflet-control-layers-toggle {
-	width: 44px;
-	height: 44px;
-	}
-.leaflet-control-layers .leaflet-control-layers-list,
-.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
-	display: none;
-	}
-.leaflet-control-layers-expanded .leaflet-control-layers-list {
-	display: block;
-	position: relative;
-	}
-.leaflet-control-layers-expanded {
-	padding: 6px 10px 6px 6px;
-	color: #333;
-	background: #fff;
-	}
-.leaflet-control-layers-scrollbar {
-	overflow-y: scroll;
-	overflow-x: hidden;
-	padding-right: 5px;
-	}
-.leaflet-control-layers-selector {
-	margin-top: 2px;
-	position: relative;
-	top: 1px;
-	}
-.leaflet-control-layers label {
-	display: block;
-	font-size: 13px;
-	font-size: 1.08333em;
-	}
-.leaflet-control-layers-separator {
-	height: 0;
-	border-top: 1px solid #ddd;
-	margin: 5px -10px 5px -6px;
-	}
-
-/* Default icon URLs */
-.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
-	background-image: url(images/marker-icon.png);
-	}
-
-
-/* attribution and scale controls */
-
-.leaflet-container .leaflet-control-attribution {
-	background: #fff;
-	background: rgba(255, 255, 255, 0.8);
-	margin: 0;
-	}
-.leaflet-control-attribution,
-.leaflet-control-scale-line {
-	padding: 0 5px;
-	color: #333;
-	line-height: 1.4;
-	}
-.leaflet-control-attribution a {
-	text-decoration: none;
-	}
-.leaflet-control-attribution a:hover,
-.leaflet-control-attribution a:focus {
-	text-decoration: underline;
-	}
-.leaflet-attribution-flag {
-	display: inline !important;
-	vertical-align: baseline !important;
-	width: 1em;
-	height: 0.6669em;
-	}
-.leaflet-left .leaflet-control-scale {
-	margin-left: 5px;
-	}
-.leaflet-bottom .leaflet-control-scale {
-	margin-bottom: 5px;
-	}
-.leaflet-control-scale-line {
-	border: 2px solid #777;
-	border-top: none;
-	line-height: 1.1;
-	padding: 2px 5px 1px;
-	white-space: nowrap;
-	-moz-box-sizing: border-box;
-	     box-sizing: border-box;
-	background: rgba(255, 255, 255, 0.8);
-	text-shadow: 1px 1px #fff;
-	}
-.leaflet-control-scale-line:not(:first-child) {
-	border-top: 2px solid #777;
-	border-bottom: none;
-	margin-top: -2px;
-	}
-.leaflet-control-scale-line:not(:first-child):not(:last-child) {
-	border-bottom: 2px solid #777;
-	}
-
-.leaflet-touch .leaflet-control-attribution,
-.leaflet-touch .leaflet-control-layers,
-.leaflet-touch .leaflet-bar {
-	box-shadow: none;
-	}
-.leaflet-touch .leaflet-control-layers,
-.leaflet-touch .leaflet-bar {
-	border: 2px solid rgba(0,0,0,0.2);
-	background-clip: padding-box;
-	}
-
-
-/* popup */
-
-.leaflet-popup {
-	position: absolute;
-	text-align: center;
-	margin-bottom: 20px;
-	}
-.leaflet-popup-content-wrapper {
-	padding: 1px;
-	text-align: left;
-	border-radius: 12px;
-	}
-.leaflet-popup-content {
-	margin: 13px 24px 13px 20px;
-	line-height: 1.3;
-	font-size: 13px;
-	font-size: 1.08333em;
-	min-height: 1px;
-	}
-.leaflet-popup-content p {
-	margin: 17px 0;
-	margin: 1.3em 0;
-	}
-.leaflet-popup-tip-container {
-	width: 40px;
-	height: 20px;
-	position: absolute;
-	left: 50%;
-	margin-top: -1px;
-	margin-left: -20px;
-	overflow: hidden;
-	pointer-events: none;
-	}
-.leaflet-popup-tip {
-	width: 17px;
-	height: 17px;
-	padding: 1px;
-
-	margin: -10px auto 0;
-	pointer-events: auto;
-
-	-webkit-transform: rotate(45deg);
-	   -moz-transform: rotate(45deg);
-	    -ms-transform: rotate(45deg);
-	        transform: rotate(45deg);
-	}
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-	background: white;
-	color: #333;
-	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
-	}
-.leaflet-container a.leaflet-popup-close-button {
-	position: absolute;
-	top: 0;
-	right: 0;
-	border: none;
-	text-align: center;
-	width: 24px;
-	height: 24px;
-	font: 16px/24px Tahoma, Verdana, sans-serif;
-	color: #757575;
-	text-decoration: none;
-	background: transparent;
-	}
-.leaflet-container a.leaflet-popup-close-button:hover,
-.leaflet-container a.leaflet-popup-close-button:focus {
-	color: #585858;
-	}
-.leaflet-popup-scrolled {
-	overflow: auto;
-	}
-
-.leaflet-oldie .leaflet-popup-content-wrapper {
-	-ms-zoom: 1;
-	}
-.leaflet-oldie .leaflet-popup-tip {
-	width: 24px;
-	margin: 0 auto;
-
-	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
-	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
-	}
-
-.leaflet-oldie .leaflet-control-zoom,
-.leaflet-oldie .leaflet-control-layers,
-.leaflet-oldie .leaflet-popup-content-wrapper,
-.leaflet-oldie .leaflet-popup-tip {
-	border: 1px solid #999;
-	}
-
-
-/* div icon */
-
-.leaflet-div-icon {
-	background: #fff;
-	border: 1px solid #666;
-	}
-
-
-/* Tooltip */
-/* Base styles for the element that has a tooltip */
-.leaflet-tooltip {
-	position: absolute;
-	padding: 6px;
-	background-color: #fff;
-	border: 1px solid #fff;
-	border-radius: 3px;
-	color: #222;
-	white-space: nowrap;
-	-webkit-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	pointer-events: none;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
-	}
-.leaflet-tooltip.leaflet-interactive {
-	cursor: pointer;
-	pointer-events: auto;
-	}
-.leaflet-tooltip-top:before,
-.leaflet-tooltip-bottom:before,
-.leaflet-tooltip-left:before,
-.leaflet-tooltip-right:before {
-	position: absolute;
-	pointer-events: none;
-	border: 6px solid transparent;
-	background: transparent;
-	content: "";
-	}
-
-/* Directions */
-
-.leaflet-tooltip-bottom {
-	margin-top: 6px;
-}
-.leaflet-tooltip-top {
-	margin-top: -6px;
-}
-.leaflet-tooltip-bottom:before,
-.leaflet-tooltip-top:before {
-	left: 50%;
-	margin-left: -6px;
-	}
-.leaflet-tooltip-top:before {
-	bottom: 0;
-	margin-bottom: -12px;
-	border-top-color: #fff;
-	}
-.leaflet-tooltip-bottom:before {
-	top: 0;
-	margin-top: -12px;
-	margin-left: -6px;
-	border-bottom-color: #fff;
-	}
-.leaflet-tooltip-left {
-	margin-left: -6px;
-}
-.leaflet-tooltip-right {
-	margin-left: 6px;
-}
-.leaflet-tooltip-left:before,
-.leaflet-tooltip-right:before {
-	top: 50%;
-	margin-top: -6px;
-	}
-.leaflet-tooltip-left:before {
-	right: 0;
-	margin-right: -12px;
-	border-left-color: #fff;
-	}
-.leaflet-tooltip-right:before {
-	left: 0;
-	margin-left: -12px;
-	border-right-color: #fff;
-	}
-
-/* Printing */
-
-@media print {
-	/* Prevent printers from removing background-images of controls. */
-	.leaflet-control {
-		-webkit-print-color-adjust: exact;
-		print-color-adjust: exact;
-		}
-	}
-
-</style>
 <style>
 :root{
   --ink:#0b1420;--night:#0f1b2b;--navy:#13233a;--card:#172a43;--card2:#1c3250;
@@ -842,14 +178,18 @@ h3{font:600 20px/1.2 var(--display);margin:0}
 @media(min-width:700px){.places{grid-template-columns:1fr 1fr}}
 .place{padding:14px 16px;scroll-margin-top:80px}
 .place.flash{outline:2px solid var(--gold)}
+.place.has-img{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;padding:12px}
+.pl-img{border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4);aspect-ratio:1/1;background:#1c3250}
+.pl-img .spoil{display:block;height:100%}
+.pl-img img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:520px){.place.has-img{grid-template-columns:1fr}.pl-img{max-width:320px;width:100%;margin:0 auto}}
 .place .kind{font:13px var(--jersey);letter-spacing:.08em;color:var(--muted)}
 .place p{margin:6px 0 0;color:var(--soft);font-size:14.5px}
-#leaf{height:380px;border-radius:var(--r);border:1px solid var(--line);z-index:1}
 .townmap{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line);background:#10213a}
 .townmap .pin{cursor:pointer}
 .townmap .pin:hover circle,.townmap .pin:focus circle{stroke:#fff;stroke-width:3}
 .maps{display:grid;gap:16px;grid-template-columns:1fr;margin-bottom:18px}
-@media(min-width:900px){.maps{grid-template-columns:1fr 1fr}}
+.maps{max-width:760px;margin-left:auto;margin-right:auto}
 .maps figure{margin:0}
 .maps figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 
@@ -858,6 +198,10 @@ h3{font:600 20px/1.2 var(--display);margin:0}
 details.recap{overflow:hidden;scroll-margin-top:80px}
 details.recap summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:60px}
 details.recap summary::-webkit-details-marker{display:none}
+details.recap summary .rc-cover{width:52px;flex:none}
+details.recap summary .rc-cover .cover{width:52px;border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+details.recap summary .rc-cover .badge{display:none}
+@media(min-width:700px){details.recap summary .rc-cover,details.recap summary .rc-cover .cover{width:64px}}
 details.recap summary .no{font:30px/1 var(--jersey);color:var(--gold);width:30px;text-align:center}
 details.recap summary .meta{color:var(--muted);font-size:13.5px}
 details.recap summary .chev{margin-left:auto;width:20px;height:20px;color:var(--gold);transition:transform .2s;flex:none}
@@ -953,13 +297,96 @@ details.recap[open] summary .chev{transform:rotate(180deg)}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 40px;background:linear-gradient(transparent,rgba(0,0,0,.25))}
 .f-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
 .f-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.f-btns .btn{min-width:200px}
-.f-row{width:100%;max-width:440px;flex-wrap:nowrap}
+.f-btns .btn{min-height:38px;padding:7px 14px;font-size:13px}
+.f-btns .btn svg{width:16px;height:16px}
+.f-row{width:100%;max-width:520px;flex-wrap:nowrap}
 .f-row .btn{min-width:0;flex:1 1 0;padding-left:10px;padding-right:10px}
 .btn svg{width:18px;height:18px}
 .fine{text-align:center;color:var(--muted);font-size:13.5px;max-width:720px;margin:18px auto 0}
 .fine p{margin:6px 0}
 .fine .part a{color:var(--soft)}
+
+
+/* welcome banner */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin:0 0 26px;padding:26px 26px 22px;border-radius:18px;overflow:hidden;color:#fff;border:1px solid rgba(217,164,65,.25);
+ background:
+  repeating-linear-gradient(105deg,rgba(200,220,240,.07) 0 1px,transparent 1px 16px),
+  radial-gradient(260px 160px at 8% -10%,rgba(255,236,190,.35),transparent 70%),
+  radial-gradient(260px 160px at 92% -10%,rgba(255,236,190,.30),transparent 70%),
+  linear-gradient(165deg,#1b3354,#13233a 55%,#0b1420)}
+.hero::before{content:"13";position:absolute;right:-14px;bottom:-60px;font:260px/1 var(--jersey);color:rgba(217,164,65,.08);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{font:15px var(--jersey);letter-spacing:.12em;color:var(--gold2);margin:0}
+.hero-h{font:700 clamp(26px,4.4vw,38px)/1.1 var(--display);margin:4px 0 8px}
+.hero-h span{font-family:var(--jersey);font-weight:400;color:var(--gold);font-size:1.45em;letter-spacing:.03em;display:inline-block;line-height:.9}
+.hero p{margin:0 0 12px;color:var(--soft);max-width:52ch;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stats span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.stats b{font:18px var(--jersey);color:var(--gold2);margin-right:4px;letter-spacing:.03em}
+.hero-act{display:flex;flex-wrap:wrap;gap:8px}
+.hero-act .btn{min-height:40px;padding:8px 14px;font-size:13.5px}
+.hero-act .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}
+.hero-covers{position:relative;height:230px}
+.hero-cv{position:absolute;top:10px;width:128px;padding:0;border:0;background:none;cursor:pointer;border-radius:8px;transition:transform .25s}
+.hero-cv .cover{width:100%;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.hero-cv .badge{display:none}
+.hc0{left:calc(50% - 170px);transform:rotate(-9deg) translateY(14px)}
+.hc1{left:calc(50% - 64px);z-index:2;transform:translateY(-4px)}
+.hc2{left:calc(50% + 42px);transform:rotate(9deg) translateY(14px)}
+.hero-cv:hover,.hero-cv:focus-visible{transform:translateY(-12px) rotate(0);z-index:3}
+@media (max-width:700px){.hero{grid-template-columns:1fr;padding:20px 16px 16px}.hero-covers{height:170px;order:-1}.hero-cv{width:92px}.hc0{left:calc(50% - 125px)}.hc1{left:calc(50% - 46px)}.hc2{left:calc(50% + 33px)}}
+
+/* posters */
+.posters{display:grid;gap:16px;grid-template-columns:1fr}
+.posters{max-width:560px;margin:0 auto;grid-template-columns:minmax(0,1fr)}
+.posters figure{min-width:0}
+.seg{display:flex;gap:4px;padding:4px;margin:0 auto 14px;max-width:520px;border:1px solid var(--line);border-radius:999px;background:rgba(11,20,32,.6)}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:600 13.5px var(--body);padding:8px 6px;white-space:nowrap;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-selected="true"]{background:var(--gold);color:#1a1205}
+.seg button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.posters figcaption a{color:var(--gold2)}
+.secchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.secchips button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--soft);border-radius:999px;padding:6px 12px;font:600 13px var(--body);cursor:pointer;min-height:38px;white-space:nowrap}
+.secchips button[aria-pressed="true"]{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.secchips button .ok{margin-left:4px}
+@media(max-width:420px){.seg button{font-size:12px;padding:8px 3px}}
+.tandem-list{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);padding:0 14px}
+.tandem-list summary{cursor:pointer;padding:12px 0;font:600 16px var(--display);list-style:none;min-height:44px;display:flex;align-items:center;gap:8px}
+.tandem-list summary::-webkit-details-marker{display:none}
+.tandem-list summary::after{content:"▾";margin-left:auto;color:var(--gold)}
+.tandem-list[open] summary::after{content:"▴"}
+.tandem-list summary span{font:400 13px var(--body);color:var(--muted)}
+.tl-note{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.tandem-list ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;grid-template-columns:1fr}
+@media(min-width:760px){.tandem-list ol{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.tandem-list ol{grid-template-columns:1fr 1fr 1fr}}
+.tandem-list li label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04);border-left:4px solid var(--c);cursor:pointer;min-height:44px;font-size:14.5px}
+.tandem-list li input{accent-color:var(--gold);width:18px;height:18px;flex:none}
+.tandem-list li .n{font:17px var(--jersey);color:var(--gold);width:22px;text-align:right}
+.tandem-list li .bk{font:15px var(--jersey);letter-spacing:.05em;color:var(--c);width:34px}
+.tandem-list li.done label{opacity:.5}
+.tandem-list li.done .tx{text-decoration:line-through}
+.tandem-list .btn{min-height:36px;padding:6px 12px;font-size:13px;margin-bottom:14px}
+.posters figure{margin:0}
+.posters figcaption{font:600 15px var(--display);color:var(--text);margin:0 0 2px}
+.posters figcaption small{display:block;font:400 13px var(--body);color:var(--muted)}
+.poster-frame{min-height:520px}
+
+/* bonus */
+.bonus-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.bonus-item{border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px}
+.bonus-item h4{margin:0;font:600 16px var(--display)}
+.bonus-item .bmeta{font-size:13px;color:var(--muted);margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.bonus-item .bmeta b{font:13px var(--jersey);letter-spacing:.08em;color:var(--gold)}
+.bonus-item p{margin:0;color:var(--soft);font-size:14.5px}
+.bonus-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bonus-links .btn{min-height:38px;padding:7px 14px;font-size:13px}
+.ro + .ro{margin-top:-10px}
+
+/* footer tip box */
+.tipbox{width:100%;max-width:520px;border:1px solid rgba(217,164,65,.4);background:rgba(217,164,65,.07);border-radius:14px;padding:14px 16px;text-align:center}
+.tipbox p{margin:0 0 10px;color:var(--soft);font-size:14px}
+@media(max-width:600px){.tipbox .btn{width:100%}}
 
 /* bottom icon tabs (mobile) */
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(11,20,32,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:block;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -1017,6 +444,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
 
 <!-- BOOK GUIDE -->
 <section class="panel on" id="p-books" role="tabpanel">
+  <section class="hero" aria-label="Welcome">
+    <div class="hero-txt">
+      <p class="eyebrow">Chloe Walsh · a fan companion</p>
+      <h2 class="hero-h">Welcome to <span>Ballylaggin</span></h2>
+      <p>One small Cork town, one rugby-mad private school and a group of friends who’ll stay with you long after the last page. Books, cast, places, recaps and who’s tied to whom, all spoiler-safe.</p>
+      <div class="stats" id="heroStats"></div>
+      <div class="hero-act">
+        <button class="btn gold" data-hero="start">Start with Binding 13</button>
+        <button class="btn ghost" data-hero="chars">Meet the cast</button>
+        <button class="btn ghost" data-hero="recaps">Catch me up</button>
+      </div>
+    </div>
+    <div class="hero-covers" id="heroCovers"></div>
+  </section>
   <h2>Book Guide</h2>
   <p class="lead">Every Boys of Tommen book in the recommended reading order, each with its main plot, who it follows, a buy link and a jump to its recap.</p>
 
@@ -1026,21 +467,54 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div class="ro-body" id="roBody">
-      <div class="controls" style="margin-top:2px">
-        <label class="sr" for="roArc">Filter reading order by story arc</label>
-        <select id="roArc"></select>
+      <div class="seg" role="tablist" aria-label="Choose a reading order">
+        <button role="tab" data-pv="pub" aria-selected="true">Published</button>
+        <button role="tab" data-pv="time" aria-selected="false">Timeline</button>
+        <button role="tab" data-pv="full" aria-selected="false">Full tandem</button>
       </div>
-      <ol class="ro-list" id="roList"></ol>
-      <div class="note">Releasing 10 is the earliest story in time (1991–2004), but read it last: it reveals the big secret of Taming 7.</div>
-      <p class="ro-sub">Reading-order poster</p>
-      <iframe class="poster-frame" id="posterFrame" data-arc="all" title="Reading-order poster with book covers" loading="lazy" src="poster.html"></iframe>
+      <div class="posters">
+        <figure data-pv="pub">
+          <figcaption>Publication order<small>The order to read them, as released</small></figcaption>
+          <iframe class="poster-frame" id="posterPub" title="Publication-order poster with book covers" data-src="poster.html?order=pub"></iframe>
+        </figure>
+        <figure data-pv="time" hidden>
+          <figcaption>Timeline order<small>The order the story happens in, great for a reread</small></figcaption>
+          <iframe class="poster-frame" id="posterTime" title="Timeline-order poster with book covers" data-src="poster.html?order=time"></iframe>
+        </figure>
+      </div>
+      <div class="posters" id="fullWrap" hidden>
+        <figure data-pv="full" hidden>
+          <figcaption>Full timeline tandem read<small>All six books in story order, from 1991 to 2006, in 8 parts. Best for a reread. Guide by <a href="https://www.instagram.com/openbook.bookclub" target="_blank" rel="noopener">@openbook.bookclub</a></small></figcaption>
+          <div class="secchips" id="fullSecs" role="group" aria-label="Choose a time period"></div>
+          <iframe class="poster-frame" id="posterFull" title="Timeline tandem reading slide" data-src="poster.html?order=full&amp;sec=0"></iframe>
+        </figure>
+      </div>
+      <details class="tandem-list" id="fullList" hidden open>
+        <summary>Full tandem checklist <span id="fullCount"></span></summary>
+        <p class="tl-note" id="fullNote"></p>
+        <ol id="fullSteps"></ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="fullPrev" type="button">← Previous part</button><button class="btn ghost" id="fullNext" type="button">Next part →</button><button class="btn ghost" id="fullReset" type="button">Clear all ticks</button></div>
+      </details>
     </div>
   </div>
 
-  <div class="controls">
-    <label class="sr" for="bkArc">Filter books by story arc</label>
-    <select id="bkArc"></select>
+  <div class="card ro" id="bonus">
+    <button class="ro-head" id="bonusHead" aria-expanded="false" aria-controls="bonusBody">
+      <span class="t"><span>Bonus material</span>· <b>4 extras from Chloe Walsh</b></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="ro-body" id="bonusBody">
+      <p class="lead" style="margin:0 0 12px;font-size:14.5px">Chloe Walsh shares free extra scenes on her website. Here’s what’s there and when to read each one. They’re all hers, so the buttons take you to her site.</p>
+      <ul class="bonus-list" id="bonusList"></ul>
+      <div class="bonus-links">
+        <a class="btn gold" href="https://www.chloewalshauthor.com/copy-of-bonus" target="_blank" rel="noopener">Read the Tommen extras</a>
+        <a class="btn ghost" href="https://www.chloewalshauthor.com/copy-of-playlists" target="_blank" rel="noopener">Book playlists</a>
+        <a class="btn ghost" href="https://chloewalsh.myflodesk.com/website" target="_blank" rel="noopener">Chloe’s newsletter</a>
+        <a class="btn ghost" href="https://www.chloewalshauthor.com/" target="_blank" rel="noopener">chloewalshauthor.com</a>
+      </div>
+    </div>
   </div>
+
   <div class="books" id="books"></div>
   <div class="mistake">✍️ <span>Find a mistake? If you spot something that needs fixing, message me on Instagram at <a href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener">@readers.atlas</a>.</span></div>
 </section>
@@ -1054,10 +528,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
     <input type="search" id="cq" placeholder="Type a name, nickname, job…">
     <label class="sr" for="cBook">Filter by book</label>
     <select id="cBook"></select>
-    <label class="sr" for="cArc">Filter by story arc</label>
-    <select id="cArc"></select>
   </div>
-  <div class="controls" id="roleChips" role="group" aria-label="Filter by role"></div>
   <p class="count" id="cCount"></p>
   <div class="chars" id="chars"></div>
   <div class="mistake">✍️ <span>Find a mistake? If you spot something that needs fixing, message me on Instagram at <a href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener">@readers.atlas</a>.</span></div>
@@ -1078,18 +549,12 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
       <input type="search" id="tq" placeholder="Search events…">
       <label class="sr" for="tBook">Filter by book</label>
       <select id="tBook"></select>
-      <label class="sr" for="tArc">Filter by story arc</label>
-      <select id="tArc"></select>
     </div>
     <ol class="tl" id="tl"></ol>
   </div>
 
   <div id="sub-towns" hidden>
     <div class="maps">
-      <figure>
-        <div id="leaf" role="region" aria-label="Map of Ireland with story locations"></div>
-        <figcaption>Real places. Ballylaggin is fictional, so its pin is placed roughly in County Cork.</figcaption>
-      </figure>
       <figure>
         <svg class="townmap" id="town" viewBox="0 0 600 420" role="img" aria-label="Illustrated sketch of Ballylaggin, not to scale"></svg>
         <figcaption>Ballylaggin sketch, not to scale. Tap a pin for the place card.</figcaption>
@@ -1108,8 +573,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
   <div class="controls">
     <label class="sr" for="rq">Search recaps</label>
     <input type="search" id="rq" placeholder="Search recaps…">
-    <label class="sr" for="rArc">Filter by story arc</label>
-    <select id="rArc"></select>
   </div>
   <div class="recaps" id="recaps"></div>
 </section>
@@ -1141,8 +604,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
 <footer>
   <div class="wrap">
     <div class="f-btns">
-      <button class="btn gold" id="goBooks">Go to Book Guide</button>
-      <a class="btn" href="https://ko-fi.com/readersatlas" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      <div class="f-row">
+        <button class="btn gold" id="goBooks">Go to Book Guide</button>
+        <a class="btn ghost" href="https://readersatlas.com">More guides</a>
+      </div>
       <div class="f-row">
         <button class="btn ghost" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
         <a class="btn ghost" href="scrapbook.html">✎ Quote collage</a>
@@ -1151,12 +616,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
         <a class="btn ghost" href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@readers.atlas</a>
         <a class="btn ghost" href="https://www.tiktok.com/@readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2 1.7 3.4 3.9 3.6v3.1c-1.4.1-2.7-.3-3.9-1.1v6.6c0 3.4-2.6 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.5 3.2-6.1 6.7-5.5v3.3c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.4 2.4 2.4 1.5 0 2.5-1 2.5-2.9V3h3.1z"/></svg>TikTok</a>
       </div>
-      <a class="btn ghost" href="https://readersatlas.com">More guides at The Reader’s Atlas</a>
+      <div class="tipbox">
+        <p>Every guide is free. If they’ve helped you, you can say thanks with a small tip on Ko-fi. It covers hosting and the next book I map.</p>
+        <a class="btn gold" href="https://ko-fi.com/readersatlas" target="_blank" rel="noopener">☕ Leave a tip on Ko-fi</a>
+      </div>
     </div>
     <div class="fine">
       <p>Fan-made guide, not affiliated with Chloe Walsh, Bloom Books (Sourcebooks) or Piatkus. All characters and worlds belong to their creators.</p>
       <p>Some book links may be affiliate links, which means I may earn a small commission at no extra cost to you.</p>
-      <p>The books deal with abuse, addiction, self-harm, suicide and grief. Please check content warnings before reading.</p>
+      <p>Chloe Walsh notes the series is for readers 18+. It deals with childhood abuse, sexual assault, grooming, self-harm, addiction, grief and psychiatric hospitalisation. Please check the content warnings before reading.</p>
       <p class="part">Part of <a href="https://readersatlas.com">The Reader’s Atlas</a> · <a href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener">@readers.atlas on Instagram</a> · <a href="https://www.tiktok.com/@readers.atlas" target="_blank" rel="noopener">@readers.atlas on TikTok</a> · <a href="https://ko-fi.com/readersatlas" target="_blank" rel="noopener">Ko-fi</a></p>
     </div>
   </div>
@@ -1185,7 +653,6 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}#toTop{bottom:calc(
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script>
 /* =========================================================
    SETTINGS: paste your affiliate links here when they're ready.
@@ -1209,23 +676,23 @@ const ARCS={
 };
 
 const BOOKS=[
- {id:"b13",n:1,title:"Binding 13",year:2018,arc:"js",isbn:["9781728299945","9780349439242"],
+ {id:"b13",n:1,title:"Binding 13",year:2018,arc:"js",img:"binding-13.jpg",isbn:["9781728299945","9780349439242"],
   pov:"Shannon Lynch & Johnny Kavanagh",set:"Ballylaggin · January–spring 2005",
   plot:"Fifteen-year-old Shannon Lynch transfers to Tommen College to escape years of bullying, hoping to be invisible. On her first day a rugby ball kicked by Tommen’s captain, Johnny Kavanagh, knocks her out cold. Johnny is a rising star with the Academy scouts watching and a serious injury he’s hiding from everyone. He can’t stay away from the quiet new girl, even as he starts to suspect that what’s happening to her at home is far worse than school bullies.",
   chars:["shannon","johnny","gibsie","claire","lizzie","joey","hugh","feely","bella"]},
- {id:"k13",n:2,title:"Keeping 13",year:2018,arc:"js",isbn:["9781728299976","9780349439273"],
+ {id:"k13",n:2,title:"Keeping 13",year:2018,arc:"js",img:"keeping-13.jpg",isbn:["9781728299976","9780349439273"],
   pov:"Shannon Lynch & Johnny Kavanagh",set:"Ballylaggin & Dublin · spring–autumn 2005",
   plot:"Picking up minutes after Binding 13, Shannon and Johnny have to face what happened in the Lynch kitchen. The secret is out, the family is splintering, and Johnny refuses to look away. Their first love is tested by courtrooms, social workers, Shannon’s brothers and the father who still has a hold on all of them.",
   chars:["shannon","johnny","joey","darren","marie","teddy","edel","johnsr","gibsie","claire"]},
- {id:"s6",n:3,title:"Saving 6",year:2023,arc:"ja",isbn:["9781464215995"],
+ {id:"s6",n:3,title:"Saving 6",year:2023,arc:"ja",img:"saving-6.jpg",isbn:["9781464215995"],
   pov:"Joey Lynch & Aoife Molloy",set:"Ballylaggin · February 2000–winter 2004",
   plot:"Rewind five years. Joey Lynch is the hurling prodigy at Ballylaggin Community School (BCS) who takes his father’s fists so his siblings don’t have to. Aoife Molloy is the loud, stubborn blonde who won’t let him push her away. Across five school years, a fierce friendship becomes the love story behind everything Shannon couldn’t see in the first two books.",
   chars:["joey","aoife","tony","trish","kevin","casey","shannon","teddy","marie"]},
- {id:"r6",n:4,title:"Redeeming 6",year:2023,arc:"ja",isbn:["9781464216022"],
+ {id:"r6",n:4,title:"Redeeming 6",year:2023,arc:"ja",img:"redeeming-6.jpg",isbn:["9781464216022"],
   pov:"Joey Lynch & Aoife Molloy",set:"Ballylaggin · 2005, overlapping Binding 13 & Keeping 13",
   plot:"Joey and Aoife are broken up, heartbroken and still orbiting each other. This book runs right alongside Binding 13 and Keeping 13, showing the same months from Joey’s side. It’s about addiction, recovery and the life-changing news that means Joey has to decide what kind of man he’s going to be.",
   chars:["joey","aoife","tony","kevin","shannon","johnny","edel","darren","teddy","marie","tadhg"]},
- {id:"t7",n:5,title:"Taming 7",year:2024,arc:"gc",isbn:["9781464216053"],
+ {id:"t7",n:5,title:"Taming 7",year:2024,arc:"gc",img:"taming-7.jpg",isbn:["9781464216053"],
   pov:"Gerard “Gibsie” Gibson & Claire Biggs",set:"Ballylaggin · May 1995, then autumn–winter 2005",
   plot:"Gibsie is Tommen’s class clown and Claire is its ray of sunshine. They’ve been inseparable since a tragedy when they were small. In their final year at Tommen they finally admit they’re more than friends, just as someone from Gibsie’s past comes home and the pain hidden behind his jokes starts to surface.",
   chars:["gibsie","claire","hugh","lizzie","sadhbh","keith","mark","johnny","shannon","sinead","peter"]},
@@ -1626,7 +1093,7 @@ function showTab(t,push=true){
   $$("section.panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
   if(push){try{history.replaceState(null,"","#"+t);}catch(e){}}
   if(typeof syncBottom==="function")syncBottom(t);
-  try{if(t==="conn")buildNet();if(t==="time"&&!$("#sub-towns").hidden)initLeaf();}catch(e){console.warn(e);}
+  try{if(t==="conn")buildNet();}catch(e){console.warn(e);}
   
 }
 $("#goBooks").onclick=()=>{showTab("books");window.scrollTo({top:($("main").offsetTop-8),behavior:"smooth"});};
@@ -1640,33 +1107,83 @@ $$(".bnav [data-bt]").forEach(b=>b.onclick=()=>{showTab(b.dataset.bt);window.scr
 const roOpen=store.get("b13-ro-open",false);
 if(roOpen){$("#ro").classList.add("open");$("#roHead").setAttribute("aria-expanded","true");}
 $("#roHead").onclick=()=>{const o=$("#ro").classList.toggle("open");$("#roHead").setAttribute("aria-expanded",o);store.set("b13-ro-open",o);};
-arcSelect($("#roArc"));
-function renderRO(){
-  const a=$("#roArc").value;
-  const list=BOOKS.filter(b=>a==="all"||b.arc===a);
-  $("#roCount").textContent=a==="all"?`${READ.length} books + 1 coming`:`${list.length} books`;
-  $("#roList").innerHTML=list.map(b=>`<li class="${b.upcoming?"soon":""}"><a href="#book-${b.id}" data-book="${b.id}"><span class="no">${b.n}</span><span class="dot" style="background:${b.arc?ARCS[b.arc].c:"var(--muted)"}"></span><span>${esc(b.title)}</span><span class="yr">${b.year}</span></a></li>`).join("");
-  const f=$("#posterFrame");if(f&&f.dataset.arc!==a){f.dataset.arc=a;f.src="poster.html"+(a==="all"?"":"?arc="+a);}
+function renderRO(){$("#roCount").textContent=`${READ.length} books · 3 guides`;}
+function showPoster(v){
+  $$(".seg [data-pv]").forEach(b=>b.setAttribute("aria-selected",b.dataset.pv===v));
+  $$(".posters figure[data-pv]").forEach(f=>{const on=f.dataset.pv===v;f.hidden=!on;const fr=f.querySelector("iframe");if(on&&fr&&fr.id!=="posterFull"&&!fr.getAttribute("src"))fr.setAttribute("src",fr.dataset.src);});
+  $("#fullWrap").hidden=v!=="full";$("#fullList").hidden=v!=="full";
+  if(v==="full"){const f=$('#fullWrap figure');f.hidden=false;const fr=$("#posterFull");if(!fr.getAttribute("src"))fr.setAttribute("src","poster.html?order=full&sec="+fullSec);}
+  store.set("b13-poster",v);
 }
-$("#roArc").onchange=renderRO;
-$("#roList").addEventListener("click",e=>{const a=e.target.closest("a[data-book]");if(!a)return;e.preventDefault();$("#bkArc").value="all";renderBooks();flash(document.getElementById("book-"+a.dataset.book));});
-window.addEventListener("message",e=>{if(e.data&&e.data.posterHeight){$("#posterFrame").style.height=(e.data.posterHeight+6)+"px";}});
+$$(".seg [data-pv]").forEach(b=>b.onclick=()=>showPoster(b.dataset.pv));
+$(".seg").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const bs=$$(".seg [data-pv]"),i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true");const n=bs[(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];n.focus();showPoster(n.dataset.pv);});
+/* ---------- FULL TIMELINE TANDEM (guide by @openbook.bookclub) ---------- */
+const FULL=[{"t":"1991 – 2000","s":[["R10","Part 1"],["R10","Part 2"],["R10","Start Part 3"],["R10","First Holy Communion & First Dead Body"],["T7","Prologue"],["R10","Finish Part 3 from Best Friends Forever"],["R10","Part 4"],["R10","Part 5"],["R10","Part 6"],["R10","Part 7"],["R10","Part 8"],["R10","Part 9"],["R10","Part 10"],["R10","Part 11"],["S6","The Meet Cute"],["S6","First Year: The Monsters Under My Bed"],["R10","Part 12"],["S6","Anyone But Her"],["S6","Hit Me With Those Green Eyes"],["S6","You Are Just Like Him"],["S6","Now You Know Why"],["R10","Part 13"],["R10","Part 14"],["R10","Part 15"],["R10","Part 16"],["R10","Out With the Old, In With the New"]]},{"t":"2001 – 2002","s":[["R10","Sound the Alarm"],["S6","Second Year: She’s Not Your Problem, Lad"],["S6","Unwilling Chaperones"],["S6","This Is Not a Date"],["S6","Take It Easy Lad, It’s Not That Deep"],["R10","Get Over It"],["S6","Congratulations"],["R10","So This Is Thirteen"],["S6","Third Year"],["R10","Start Part 17"],["R10","Everything’s Just Peachy"],["S6","Fourth Year: I’ll Be With You"],["R10","Girls of Tommen"],["R10","Hypothetical Scenarios and the Top 1 Percent"],["S6","Meet the Gobshites"],["R10","Heaven on Earth"],["R10","Picking Outfits and Pushing Limits"],["R10","When the Cat’s Away the Kittens Will Play"],["R10","Drunken Fumbles"],["R10","Like a Shark Smelling Blood"],["R10","The Dark Days Aren’t Over"]]},{"t":"2003","s":[["R10","Plucking Up Courage"],["S6","The Demons in Your Head"],["S6","I’ll Be Seeing Ya, Molloy"],["R10","You’re My Baby"],["R10","Raised to Be a Gentleman"],["R10","Birthday Trips to the Beach"],["R10","School’s Out for the Summer"],["R10","Dibs, He’s Mine"],["R10","Take Me to the Clouds Above"],["S6","Fifth Year: You Don’t Hit Girls"],["R10","The Summer of Love"],["R10","Close Encounters & Even Closer Calls"],["R10","Renegotiating the Date"],["R10","Summer, Saunas & Shivers"],["S6","New School Year, Same Old Me"],["R10","Part 18"],["R10","Part 19"],["R10","Start Part 20"],["R10","You Can Hold My Hand"],["S6","Christmas Wishes & Joyrides"],["S6","I Don’t Want to Go Home"],["S6","I Care Too Much"],["R10","Maybe We Can Be Friends"],["R10","Stolen Burgers & Kisses"],["R10","Where the Hell Were You, Daddy"],["S6","How’s Your Halo"]]},{"t":"2004","s":[["S6","Knocking on Danielle’s Door"],["R10","New Year, New Me"],["R10","I’ll Do It"],["R10","Little White Lies"],["S6","I Will Always Stick Up for You"],["S6","Don’t Pretend You Haven’t Noticed"],["S6","Maybe You’re the Dangerous One"],["S6","This Is All on You"],["R10","Start Part 21"],["R10","Just Friends"],["S6","Wilful Girls & Wuthering Willpower"],["R10","Close Your Eyes, Sweetheart"],["R10","It’s Nice to Have a Friend"],["S6","The One Word Game"],["S6","Honor Restored"],["S6","Blue Eyes and Blue Balls"],["S6","Do You Have a Death Wish"],["R10","This Is Me Trying"],["S6","Find You in the Dark"],["S6","Interrupted by a Flanker"],["R10","Comfortable Companions"],["S6","Casual Sex Without the Sex"],["R10","Fresh Out the Slammer"],["R10","Goodbye, My Lover (end of book)"],["S6","The Door’s Always Open"],["S6","Continue Fifth Year"],["S6","Potty Training & Deep Talks"],["S6","Bonus scene"],["S6","Summer Loving, I Got Me a Tat"],["S6","Finish Fifth Year"],["S6","Finish Sixth Year"],["S6","I’m Trying to Fix Me (end of book)"]]},{"t":"2005 · Jan – Mar","s":[["R6","Part 1 · start, Ch 1–13"],["R6","Ch 14"],["B13","Ch 1–5"],["R6","Ch 15–19"],["B13","Ch 6–11"],["R6","Ch 20–25"],["B13","Ch 12–14"],["R6","Ch 26–28"],["B13","Ch 15–17"],["R6","Ch 29"],["B13","Ch 18"],["R6","Ch 30"],["B13","Ch 19"],["R6","Ch 31"],["B13","Ch 20–27"],["B13","Extra chapter: Booster Seats & Beating Hearts"],["R6","Ch 32–35"],["B13","Ch 28–31"],["R6","Ch 36–38"],["B13","Ch 32–33"],["R6","Ch 39"],["B13","Ch 34–38"],["R6","Ch 40–43"],["B13","Ch 39"],["R6","Ch 44–45"],["B13","Ch 40"],["B13","B&N extra scene"],["R6","Ch 46–49"],["B13","Ch 41–48"],["R6","Ch 50"],["B13","Ch 49–53"],["R6","Ch 51–54"],["B13","Ch 54–55"],["R6","Ch 55–56"]]},{"t":"2005 · Mar – Apr","s":[["B13","Ch 56"],["R6","Ch 57–64"],["B13","Ch 57–63"],["B13","B&N extra scene"],["R6","Ch 65–67"],["B13","Ch 64–67"],["R6","Ch 68–69"],["B13","Ch 68 (end of book)"],["R6","Ch 70"],["K13","Ch 1 (start)"],["R6","Ch 71"],["K13","Ch 2–3"],["R6","Ch 72–77"],["K13","Ch 4–10"],["R6","Ch 78"],["K13","Ch 11–12"],["R6","Ch 79"],["K13","Ch 13–17"],["R6","Ch 80"],["K13","Ch 18"],["R6","Ch 81"],["K13","Ch 19–20"],["R6","Ch 82–83"],["K13","Ch 21"],["R6","Ch 84"],["K13","Ch 22–23"],["R6","Ch 85–87"],["K13","Ch 24–37"],["R6","Ch 88–92"],["K13","Ch 38–52"]]},{"t":"2005 · May – Jul","s":[["K13","Ch 53"],["R6","Ch 93–95"],["K13","Ch 54–59"],["R6","Ch 96–97"],["K13","Ch 60–61"],["R6","Ch 98–101"],["K13","Ch 62"],["R6","Ch 102–106"],["K13","Ch 63–65"],["R6","Ch 107–108"],["K13","Ch 66–67"],["R6","Ch 109"],["K13","Ch 68"],["R6","Ch 110–113"],["K13","Ch 69–72"],["R6","Ch 114"],["K13","Ch 73"],["R6","Ch 115–117"],["K13","Ch 74"],["R6","Ch 118–119"],["K13","Ch 75–76"],["R6","Ch 120–121"],["K13","Ch 77"],["R6","Ch 122–123"],["K13","Ch 78–80"],["K13","Extra chapter: Tender Hearts and Chicken"],["R6","Ch 124–125"],["K13","Ch 81"]]},{"t":"Aug 2005 – Jan 2006","s":[["R6","Ch 126–131"],["T7","Ch 1–9 (start)"],["R6","Ch 132–140"],["T7","Ch 10"],["K13","Ch 82 (end of book)"],["R6","Ch 141–143"],["T7","Ch 11"],["R6","Ch 144"],["T7","Ch 12"],["R6","Ch 145"],["T7","Ch 13–16"],["R6","Ch 146 (end of main story)"],["T7","Ch 17–66"],["R6","Bonus scene"],["T7","Ch 67"],["R6","Epilogue: King of My Heart"],["T7","Ch 68–84 (end of book)"]]}];
+const BKC={B13:"#4f86e0",K13:"#e8558a",S6:"#e2604a",R6:"#37b7c9",T7:"#38b48f",R10:"#f0a35e"};
+const BKN={B13:"Binding 13",K13:"Keeping 13",S6:"Saving 6",R6:"Redeeming 6",T7:"Taming 7",R10:"Releasing 10"};
+let fullSec=Math.max(0,Math.min(FULL.length-1,+store.get("b13-full-sec",0)||0));
+let fullDone=new Set(store.get("b13-full",[]));
+const FULLTOTAL=FULL.reduce((a,x)=>a+x.s.length,0);
+function secDone(i){return FULL[i].s.filter((_,j)=>fullDone.has(i+"-"+j)).length;}
+function renderFull(){
+  $("#fullSecs").innerHTML=FULL.map((x,i)=>`<button data-sec="${i}" aria-pressed="${i===fullSec}">${i+1}. ${esc(x.t)}${secDone(i)===x.s.length?'<span class="ok">✓</span>':""}</button>`).join("");
+  const sec=FULL[fullSec];
+  $("#fullNote").textContent=`Part ${fullSec+1} of ${FULL.length}: ${sec.t}. Chapter titles can hint at what happens, so this is best for a reread. Some steps are bonus or special-edition chapters; skip any you don’t have.`;
+  $("#fullSteps").innerHTML=sec.s.map(([k,t],j)=>{const id=fullSec+"-"+j,d=fullDone.has(id);return `<li class="${d?"done":""}" style="--c:${BKC[k]}"><label><input type="checkbox" data-fs="${id}" ${d?"checked":""}><span class="n">${j+1}</span><span class="bk">${k}</span><span class="tx"><span class="sr">${BKN[k]}, </span>${esc(t)}</span></label></li>`;}).join("");
+  $("#fullCount").textContent=`· ${fullDone.size} of ${FULLTOTAL} done`;
+  $("#fullPrev").disabled=fullSec===0;$("#fullNext").disabled=fullSec===FULL.length-1;
+}
+function setFullSec(i){fullSec=i;store.set("b13-full-sec",i);renderFull();const fr=$("#posterFull");if(!$("#fullWrap").hidden)fr.setAttribute("src","poster.html?order=full&sec="+i);}
+$("#fullSecs").addEventListener("click",e=>{const b=e.target.closest("[data-sec]");if(b)setFullSec(+b.dataset.sec);});
+$("#fullPrev").onclick=()=>fullSec>0&&setFullSec(fullSec-1);
+$("#fullNext").onclick=()=>{if(fullSec<FULL.length-1){setFullSec(fullSec+1);$("#fullWrap").scrollIntoView({behavior:"smooth",block:"start"});}};
+$("#fullSteps").addEventListener("change",e=>{const c=e.target.closest("[data-fs]");if(!c)return;c.checked?fullDone.add(c.dataset.fs):fullDone.delete(c.dataset.fs);store.set("b13-full",[...fullDone]);c.closest("li").classList.toggle("done",c.checked);$("#fullCount").textContent=`· ${fullDone.size} of ${FULLTOTAL} done`;const b=$(`#fullSecs [data-sec="${fullSec}"]`);if(b)b.innerHTML=`${fullSec+1}. ${esc(FULL[fullSec].t)}${secDone(fullSec)===FULL[fullSec].s.length?'<span class="ok">✓</span>':""}`;});
+$("#fullReset").onclick=()=>{fullDone=new Set();store.set("b13-full",[]);renderFull();};
+renderFull();
+showPoster(["pub","time","full"].includes(store.get("b13-poster","pub"))?store.get("b13-poster","pub"):"pub");
+window.addEventListener("message",e=>{if(!e.data||!e.data.posterHeight)return;$$(".poster-frame").forEach(f=>{if(f.contentWindow===e.source)f.style.height=(e.data.posterHeight+6)+"px";});});
+
+/* ---------- BONUS MATERIAL ---------- */
+const BONUS=[
+ {t:"Johnny & Shannon: alternative scene",who:"Johnny & Shannon",type:"Alternative scene",after:1,d:"Shannon watches Johnny at rugby training, and he gets them tickets to see McFly."},
+ {t:"Deleted scene from Redeeming 6",who:"Joey (his POV) & Shannon",type:"Deleted scene",after:4,d:"Joey fights his cravings, goes back to his old home and finds Shannon there."},
+ {t:"Gibsie & Joey: end of Redeeming 6",who:"Gibsie & Joey",type:"Deleted scene",after:4,d:"Gibsie turns up at Joey’s house in a Halloween costume while Joey is looking after his baby."},
+ {t:"Johnny & Shannon at the end of his 6th year",who:"Johnny & Shannon",type:"Bonus scene",after:5,d:"A farewell dance at the end of Johnny’s final year at Tommen, before he leaves."}
+];
+function renderBonus(){
+  $("#bonusList").innerHTML=BONUS.map(x=>`<li class="bonus-item"><h4>${sp(x.after>1?x.after:0,esc(x.t))}</h4>
+    <div class="bmeta"><span><b>Type</b> ${esc(x.type)}</span><span><b>With</b> ${sp(x.after>1?x.after:0,esc(x.who))}</span><span><b>Read after</b> ${esc(READ[x.after-1].title)}</span></div>
+    <p>${sp(x.after,esc(x.d))}</p></li>`).join("");
+  applySpoilers($("#bonusList"));
+}
+const bonusOpen=store.get("b13-bonus-open",false);
+if(bonusOpen){$("#bonus").classList.add("open");$("#bonusHead").setAttribute("aria-expanded","true");}
+$("#bonusHead").onclick=()=>{const o=$("#bonus").classList.toggle("open");$("#bonusHead").setAttribute("aria-expanded",o);store.set("b13-bonus-open",o);};
+
+/* ---------- WELCOME BANNER ---------- */
+function renderHero(){
+  $("#heroStats").innerHTML=`<span><b>${READ.length}</b>books</span><span><b>${CHARS.length}</b>characters</span><span><b>${Object.keys(ARCS).length}</b>couples</span><span><b>${EDGES.length}</b>connections</span>`;
+  const pick=["s6","b13","t7"].map(id=>BOOKS.find(b=>b.id===id));
+  $("#heroCovers").innerHTML=pick.map((b,i)=>`<button class="hero-cv hc${i}" data-book="${b.id}" aria-label="${esc(b.title)}">${coverHTML(b)}</button>`).join("");
+  wireCovers($("#heroCovers"));
+}
+function gotoBook(id){showTab("books");renderBooks();setTimeout(()=>flash(document.getElementById("book-"+id)),60);}
+$("#heroCovers").addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(b)gotoBook(b.dataset.book);});
+$$("[data-hero]").forEach(b=>b.onclick=()=>{const h=b.dataset.hero;if(h==="start")gotoBook("b13");else{showTab(h);window.scrollTo({top:($("main").offsetTop-8),behavior:"smooth"});}});
 
 /* ---------- BOOKS ---------- */
-arcSelect($("#bkArc"));
-$("#bkArc").onchange=renderBooks;
-function coverHTML(b){
+function coverHTML(b,small){
   const c=b.arc?ARCS[b.arc].hex:"#55657a";
   const parts=b.title.split(" ");
   const spine=`<div class="spine" style="background:linear-gradient(160deg,${c},#0b1420)"><b>${esc(parts[1]||"?")}</b><i>${esc(parts[0])}</i></div>`;
   const srcs=[...(b.img?[b.img]:[]),...b.isbn.map(i=>`https://covers.openlibrary.org/b/isbn/${i}-M.jpg?default=false`)];
-  const img=srcs.length?`<img alt="Cover of ${esc(b.title)}" decoding="async" data-srcs="${srcs.join("|")}" data-i="0" src="${srcs[0]}">`:"";
+  const img=srcs.length?`<img alt="${small?"":"Cover of "+esc(b.title)}" decoding="async" data-srcs="${srcs.join("|")}" data-i="0" src="${srcs[0]}">`:"";
   return `<div class="cover"><span class="badge">${b.n}</span>${spine}${img}</div>`;
 }
-function wireCovers(){$$("#books .cover img").forEach(img=>{img.addEventListener("error",()=>coverFail(img));img.addEventListener("load",()=>{if(img.naturalWidth<20)coverFail(img);});});}
+function wireCovers(root){(root?root.querySelectorAll(".cover img[data-srcs]"):$$(".cover img[data-srcs]")).forEach(img=>{if(img.dataset.w)return;img.dataset.w=1;img.addEventListener("error",()=>coverFail(img));img.addEventListener("load",()=>{if(img.naturalWidth<20)coverFail(img);});});}
 function coverFail(img){const l=img.dataset.srcs.split("|");const i=+img.dataset.i+1;if(i<l.length){img.dataset.i=i;img.src=l[i];}else img.remove();}
 function renderBooks(){
-  const a=$("#bkArc").value;
+  const a="all";
   $("#books").innerHTML=BOOKS.filter(b=>a==="all"||b.arc===a).map(b=>`
   <article class="card book ${b.upcoming?"upcoming":""}" id="book-${b.id}">
     <div class="bk-top">${coverHTML(b)}
@@ -1694,14 +1211,12 @@ $("#books").addEventListener("click",e=>{
 });
 
 /* ---------- CHARACTERS ---------- */
-bookSelect($("#cBook"));arcSelect($("#cArc"));
+bookSelect($("#cBook"));
 let roleFilter="all";
-$("#roleChips").innerHTML=[["all","Everyone"],["main","Main"],["supporting","Supporting"],["antagonist","Antagonists"]].map(([k,l])=>`<button class="chip" data-role="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
-$("#roleChips").onclick=e=>{const b=e.target.closest("[data-role]");if(!b)return;roleFilter=b.dataset.role;$$("#roleChips .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderChars();};
-["#cq","#cBook","#cArc"].forEach(s=>$(s).addEventListener("input",renderChars));
+["#cq","#cBook"].forEach(s=>$(s).addEventListener("input",renderChars));
 function inFamily(id){return FAMILIES.some(f=>JSON.stringify(f).includes(`"${id}"`));}
 function renderChars(){
-  const q=$("#cq").value.trim().toLowerCase(),bk=$("#cBook").value,ar=$("#cArc").value;
+  const q=$("#cq").value.trim().toLowerCase(),bk=$("#cBook").value,ar="all";
   const list=CHARS.filter(c=>(roleFilter==="all"||c.role===roleFilter)&&(bk==="all"||c.in.includes(+bk))&&(ar==="all"||c.arc===ar)&&(!q||[c.name,c.nick,c.job,c.from,c.about,c.say].join(" ").toLowerCase().includes(q)));
   $("#cCount").textContent=`${list.length} of ${CHARS.length} characters`;
   $("#chars").innerHTML=list.map(c=>{
@@ -1731,13 +1246,13 @@ function renderChars(){
   applySpoilers($("#chars"));
 }
 $("#chars").addEventListener("click",e=>{const t=e.target.closest("[data-tree]");if(t){gotoTree(t.dataset.tree);return;}const c=e.target.closest("[data-conn]");if(c)gotoConn(c.dataset.conn);});
-function gotoChar(id){showTab("chars");$("#cq").value="";$("#cBook").value="all";$("#cArc").value="all";roleFilter="all";$$("#roleChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.role==="all"));renderChars();setTimeout(()=>flash(document.getElementById("char-"+id)),60);}
+function gotoChar(id){showTab("chars");$("#cq").value="";$("#cBook").value="all";renderChars();setTimeout(()=>flash(document.getElementById("char-"+id)),60);}
 
 /* ---------- TIMELINE ---------- */
-bookSelect($("#tBook"));arcSelect($("#tArc"));
-["#tq","#tBook","#tArc"].forEach(s=>$(s).addEventListener("input",renderTimeline));
+bookSelect($("#tBook"));
+["#tq","#tBook"].forEach(s=>$(s).addEventListener("input",renderTimeline));
 function renderTimeline(){
-  const q=$("#tq").value.trim().toLowerCase(),bk=$("#tBook").value,ar=$("#tArc").value;
+  const q=$("#tq").value.trim().toLowerCase(),bk=$("#tBook").value,ar="all";
   const list=TIMELINE.map((e,i)=>({...e,i})).filter(e=>(bk==="all"||e.b===+bk)&&(ar==="all"||e.arc===ar)&&(!q||(e.when+" "+e.t+" "+e.d+" "+e.place).toLowerCase().includes(q)));
   $("#tl").innerHTML=list.map(e=>`<li class="card" id="tl-${e.i}">
      <div class="when">${esc(e.when)}</div>
@@ -1747,15 +1262,17 @@ function renderTimeline(){
    </li>`).join("")||`<p class="hiddenmsg">No events match.</p>`;
   applySpoilers($("#tl"));
 }
-$$(".subtabs .chip").forEach(b=>b.onclick=()=>{$$(".subtabs .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));const town=b.dataset.sub==="towns";$("#sub-timeline").hidden=town;$("#sub-towns").hidden=!town;if(town)initLeaf();});
+$$(".subtabs .chip").forEach(b=>b.onclick=()=>{$$(".subtabs .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));const town=b.dataset.sub==="towns";$("#sub-timeline").hidden=town;$("#sub-towns").hidden=!town;});
 
 /* ---------- PLACES ---------- */
 let placeFilter="all";
 $("#placeChips").innerHTML=[["all","All places"],["town","In Ballylaggin"],["real","Real places"]].map(([k,l])=>`<button class="chip" data-pf="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
 $("#placeChips").onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;placeFilter=b.dataset.pf;$$("#placeChips .chip").forEach(c=>c.setAttribute("aria-pressed",c===b));renderPlaces();};
+const PLACEIMG=["lynch", "bally", "tommen", "bcs", "sacred", "kav", "biggs", "gibs", "young", "garage", "bridge", "brickley", "cork", "dublin", "belfast", "royce"];
 function renderPlaces(){
   const list=PLACES.filter(p=>placeFilter==="all"||(placeFilter==="real"?!!p.ll&&p.real!==false:!!p.xy));
-  $("#places").innerHTML=list.map(p=>`<article class="card place" id="place-${p.id}"><div class="kind">${esc(p.kind)}</div><h3>${sp(p.b>1?p.b:0,esc(p.name))}</h3><p>${sp(p.b>1?p.b:0,esc(p.d))}</p></article>`).join("");
+  $("#places").innerHTML=list.map(p=>{const lv=p.b>1?p.b:0,img=PLACEIMG.includes(p.id)?`<div class="pl-img">${sp(lv,`<img src="place-${p.id}.jpg" alt="${hidden(lv)?"":"Illustration of "+esc(p.name)}" loading="lazy" decoding="async">`)}</div>`:"";
+    return `<article class="card place ${img?"has-img":""}" id="place-${p.id}">${img}<div class="pl-txt"><div class="kind">${esc(p.kind)}</div><h3>${sp(lv,esc(p.name))}</h3><p>${sp(lv,esc(p.d))}</p></div></article>`;}).join("");
   applySpoilers($("#places"));
 }
 function renderTown(){
@@ -1779,32 +1296,18 @@ function renderTown(){
 }
 $("#town").addEventListener("click",e=>{const p=e.target.closest("[data-place]");if(p){placeFilter="all";$$("#placeChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.pf==="all"));renderPlaces();flash(document.getElementById("place-"+p.dataset.place));}});
 $("#town").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("[data-place]"))e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));});
-let leafMap=null;
-function initLeaf(){try{initLeaf2();}catch(e){console.warn("map",e);}}
-function initLeaf2(){
-  if(leafMap){setTimeout(()=>leafMap.invalidateSize(),60);return;}
-  if(!window.L){if((initLeaf.tries=(initLeaf.tries||0)+1)<20)setTimeout(initLeaf,300);else $("#leaf").innerHTML='<p class="hiddenmsg" style="padding:16px">The map couldn’t load here. Use the Ballylaggin sketch and place cards instead.</p>';return;}
-  leafMap=L.map("leaf",{scrollWheelZoom:false}).setView([53.1,-7.6],6);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:18}).addTo(leafMap);
-  PLACES.filter(p=>p.ll).forEach(p=>{
-    const m=L.circleMarker(p.ll,{radius:p.real===false?11:8,color:"#0b1420",weight:2,fillColor:p.real===false?"#d9a441":"#5aa2d6",fillOpacity:1}).addTo(leafMap);
-    m.bindPopup(`<b>${esc(p.name)}</b><br><small>${esc(p.kind)}${p.real===false?" (approximate)":""}</small><br>${esc(p.d)}`);
-  });
-  setTimeout(()=>leafMap.invalidateSize(),80);
-}
 
 /* ---------- RECAPS ---------- */
-arcSelect($("#rArc"));
-["#rq","#rArc"].forEach(s=>$(s).addEventListener("input",renderRecaps));
+["#rq"].forEach(s=>$(s).addEventListener("input",renderRecaps));
 const unlocked=new Set();
 function renderRecaps(){
-  const q=$("#rq").value.trim().toLowerCase(),ar=$("#rArc").value;
+  const q=$("#rq").value.trim().toLowerCase(),ar="all";
   const openIds=new Set($$("details.recap[open]").map(d=>d.dataset.id));
   const list=READ.filter(b=>(ar==="all"||b.arc===ar)&&(!q||JSON.stringify(RECAPS[b.id]).toLowerCase().includes(q)||b.title.toLowerCase().includes(q)));
   $("#recaps").innerHTML=list.map(b=>{
     const r=RECAPS[b.id],locked=hidden(b.n)&&!unlocked.has(b.id);
     return `<details class="card recap" id="recap-${b.id}" data-id="${b.id}" ${openIds.has(b.id)||q?"open":""}>
-      <summary><span class="no">${b.n}</span><span><h3>${esc(b.title)}</h3><span class="meta"><span class="dot" style="background:${ARCS[b.arc].c};width:8px;height:8px"></span> ${ARCS[b.arc].name} · ${esc(b.set)}</span></span>
+      <summary><span class="no">${b.n}</span><span class="rc-cover">${coverHTML(b,true)}</span><span><h3>${esc(b.title)}</h3><span class="meta"><span class="dot" style="background:${ARCS[b.arc].c};width:8px;height:8px"></span> ${ARCS[b.arc].name} · ${esc(b.set)}</span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="rc-body">${locked?`<div class="rc-gate">🔒 This recap is past your reading point (${esc(READ[(PROG||1)-1]?.title||"")}).<br><br><button class="btn" data-unlock="${b.id}">Show it anyway</button></div>`:`
         <div class="rc-box"><span class="lbl">Where it starts</span><p>${esc(r.start)}</p></div>
@@ -1812,9 +1315,10 @@ function renderRecaps(){
         <div class="rc-box full"><span class="lbl">What happens</span><ul>${r.what.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
         <div class="rc-box remember full"><span class="lbl">Remember this going into the next book</span><ul>${r.rem.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`}
       </div></details>`;}).join("")||`<p class="hiddenmsg">No recaps match.</p>`;
+  wireCovers($("#recaps"));
 }
 $("#recaps").addEventListener("click",e=>{const u=e.target.closest("[data-unlock]");if(u){unlocked.add(u.dataset.unlock);renderRecaps();}});
-function gotoRecap(id){showTab("recaps");$("#rq").value="";$("#rArc").value="all";renderRecaps();const d=document.getElementById("recap-"+id);if(d){d.open=true;setTimeout(()=>flash(d),60);}}
+function gotoRecap(id){showTab("recaps");$("#rq").value="";renderRecaps();const d=document.getElementById("recap-"+id);if(d){d.open=true;setTimeout(()=>flash(d),60);}}
 
 /* ---------- FAMILY TREE ---------- */
 function personBtn(id,s){
@@ -1939,10 +1443,10 @@ function gotoConn(id){showTab("conn");setTimeout(()=>focusConn(id),80);}
 /* ---------- GLOBAL SEARCH ---------- */
 function searchIndex(){
   const items=[];
-  BOOKS.forEach(b=>items.push({k:"Book",t:b.title,s:`Book ${b.n} · ${b.pov}`,txt:b.title+" "+b.plot+" "+b.pov,go:()=>{showTab("books");$("#bkArc").value="all";renderBooks();flash(document.getElementById("book-"+b.id));}}));
+  BOOKS.forEach(b=>items.push({k:"Book",t:b.title,s:`Book ${b.n} · ${b.pov}`,txt:b.title+" "+b.plot+" "+b.pov,go:()=>{showTab("books");renderBooks();flash(document.getElementById("book-"+b.id));}}));
   CHARS.forEach(c=>{if(hidden(c.first>1?c.first:0))return;items.push({k:"Character",t:c.name,s:c.job,txt:[c.name,c.nick,c.job,c.from,c.say,c.about,c.feat].join(" "),go:()=>gotoChar(c.id)});});
   PLACES.forEach(p=>{if(hidden(p.b))return;items.push({k:"Place",t:p.name,s:p.kind,txt:p.name+" "+p.kind+" "+p.d,go:()=>{showTab("time");$$(".subtabs .chip")[1].click();placeFilter="all";renderPlaces();setTimeout(()=>flash(document.getElementById("place-"+p.id)),80);}});});
-  TIMELINE.forEach((e,i)=>{if(hidden(e.b))return;items.push({k:"Timeline",t:e.t,s:e.when,txt:e.when+" "+e.t+" "+e.d+" "+e.place,go:()=>{showTab("time");$$(".subtabs .chip")[0].click();$("#tq").value="";$("#tBook").value="all";$("#tArc").value="all";renderTimeline();setTimeout(()=>flash(document.getElementById("tl-"+i)),60);}});});
+  TIMELINE.forEach((e,i)=>{if(hidden(e.b))return;items.push({k:"Timeline",t:e.t,s:e.when,txt:e.when+" "+e.t+" "+e.d+" "+e.place,go:()=>{showTab("time");$$(".subtabs .chip")[0].click();$("#tq").value="";$("#tBook").value="all";renderTimeline();setTimeout(()=>flash(document.getElementById("tl-"+i)),60);}});});
   READ.forEach(b=>{if(hidden(b.n))return;items.push({k:"Recap",t:b.title+" recap",s:"Where it starts, what happens, how it ends",txt:JSON.stringify(RECAPS[b.id]),go:()=>gotoRecap(b.id)});});
   return items;
 }
@@ -1978,8 +1482,8 @@ window.addEventListener("scroll",()=>tt.classList.toggle("on",window.scrollY>600
 tt.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
 
 /* ---------- INIT ---------- */
-function rerenderAll(){renderBooks();renderChars();renderTimeline();renderPlaces();renderTown();renderRecaps();renderTree();if(netBuilt)drawNet();applySpoilers();}
-renderRO();rerenderAll();updateSpoilLabel();
+function rerenderAll(){renderBonus();renderBooks();renderChars();renderTimeline();renderPlaces();renderTown();renderRecaps();renderTree();if(netBuilt)drawNet();applySpoilers();}
+renderRO();renderHero();rerenderAll();updateSpoilLabel();
 showTab((location.hash||"#books").slice(1),false);syncBottom((TABS.includes((location.hash||"").slice(1))?(location.hash||"").slice(1):"books"));
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.includes(h))showTab(h,false);});
 if(PROG===null)setTimeout(openModal,400);
